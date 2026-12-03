@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Signal — a daily curated brief on AI models, infrastructure, and research">
+<title>AI Signal — 2026-12-03</title>
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+    --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+    --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+  --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+  --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+}
+:root[data-theme="light"]{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+*{box-sizing:border-box}
+body,.ai-signal{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 64px;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;}
+.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:860px;margin:0 auto;padding:12px 24px 10px;}
+.wordmark{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-weight:600;letter-spacing:.12em;font-size:.86rem;text-align:center;
+  text-transform:uppercase;color:var(--ink);}
+.cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
+@keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
+  scrollbar-width:thin;}
+.chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+
+/* day section */
+.day{padding-top:34px;}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;
+  margin-bottom:22px;}
+.day-date{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:500;font-size:1.5rem;margin:0;}
+.day-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);text-align:right;
+  font-variant-numeric:tabular-nums;max-width:44%;}
+@media (max-width:560px){
+  .day-head{flex-direction:column;gap:4px;}
+  .day-stats{text-align:left;max-width:100%;}
+}
+
+.eyebrow{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;
+  color:var(--muted);margin:26px 0 12px;}
+
+/* urgent / open pitch */
+.urgent{background:var(--urgent-bg);border-left:3px solid var(--urgent);
+  border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 8px;}
+.urgent-eyebrow{color:var(--urgent);margin:0 0 6px;}
+.urgent-title{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.15rem;margin:0 0 6px;color:var(--ink);}
+.urgent .why{margin:0 0 8px;color:var(--ink);font-size:.95rem;}
+.urgent-link{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--urgent);}
+
+/* story card */
+.story{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin:0 0 16px;}
+.story h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:600;font-size:clamp(1.35rem,4.5vw,1.75rem);line-height:1.22;
+  text-wrap:balance;margin:0 0 10px;}
+.story p{margin:0 0 10px;max-width:68ch;}
+.story p:last-of-type{margin-bottom:0;}
+
+/* details / sources */
+.deeper{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+.deeper>summary,.mesh>summary{list-style:none;cursor:pointer;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.75rem;
+  letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.deeper>summary::-webkit-details-marker,
+.mesh>summary::-webkit-details-marker{display:none;}
+.deeper>summary::before,.mesh>summary::before{content:"\25B8";
+  color:var(--accent);transition:transform .18s ease;display:inline-block;}
+.deeper[open]>summary::before,.mesh[open]>summary::before{transform:rotate(90deg);}
+@media (prefers-reduced-motion:reduce){
+  .deeper>summary::before,.mesh>summary::before{transition:none;}
+}
+.src-list{list-style:none;margin:12px 0 0;padding:0;counter-reset:src;}
+.src{display:flex;align-items:baseline;gap:10px;padding:5px 0 5px 26px;
+  flex-wrap:wrap;counter-increment:src;position:relative;}
+.src::before{content:counter(src) ".";position:absolute;left:0;top:5px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.7rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.sid{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.66rem;
+  background:var(--line);color:var(--muted);padding:2px 6px;border-radius:5px;
+  letter-spacing:.02em;white-space:nowrap;}
+.src-title{flex:1;min-width:60%;}
+.ts{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.68rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* by beat */
+.beats{display:flex;flex-direction:column;gap:16px;}
+.beat-name{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:2px 8px;display:inline-block;margin-bottom:8px;}
+.beat-items{list-style:none;margin:0;padding:0;}
+.beat-item{padding:6px 0 6px 16px;border-bottom:1px solid var(--line);
+  position:relative;display:block;max-width:none;}
+.beat-item::before{content:"\25B8";position:absolute;left:0;top:6px;
+  color:var(--accent);font-size:.8rem;}
+.beat-item .sid{margin-left:8px;}
+.beat-note{padding:5px 0 5px 16px;color:var(--muted);font-size:.85rem;
+  border-bottom:1px solid var(--line);}
+.beat-note:last-child{border-bottom:none;}
+.beat-item:last-child{border-bottom:none;}
+
+/* mesh + passthrough */
+.mesh{margin-top:30px;}
+.mesh-body{color:var(--muted);font-size:.85rem;margin-top:10px;}
+.mesh-body code,.story code,.beat-item code,.mesh-body strong{
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.9em;}
+.mesh-body ul{margin:6px 0;padding-left:18px;}
+.passthrough{color:var(--muted);font-size:.9rem;margin:12px 0;}
+.lede{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.08rem;color:var(--ink);max-width:68ch;margin:4px 0 6px;}
+.pt-title{font-weight:600;}
+
+/* footer */
+.foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.72rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.topnav{margin-top:8px;font-size:.85rem;}
+.topnav a{color:var(--muted);text-decoration:none;}
+.topnav a:hover{color:var(--accent);}
+.foot-links{margin-top:6px;}
+.foot-links a{color:var(--muted);}
+.foot-links a:hover{color:var(--accent);}
+
+/* index rows */
+.idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx-row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;
+  align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
+  color:var(--ink);}
+.idx-row:hover{text-decoration:none;background:var(--surface);}
+.idx-row[hidden]{display:none;}
+.idx-tools{margin:20px 0 0;}
+.idx-search{width:100%;padding:9px 11px;border:1px solid var(--line);
+  border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;}
+.idx-count{margin:5px 0 0;color:var(--muted);font-size:.78rem;}
+.idx-date{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+.idx-head{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.05rem;line-height:1.35;}
+.idx-row:hover .idx-head{color:var(--accent);}
+.idx-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+@media (max-width:560px){
+  .idx-row{grid-template-columns:1fr;gap:3px;}
+  .idx-stats{display:none;}
+}
+
+/* index: wide two-column layout (feed + metadata sidebar) */
+.wrap.wide{max-width:1200px;}
+.topbar-inner.wide{max-width:1200px;}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;
+  align-items:start;padding-top:26px;}
+.layout .idx{margin-top:0;}
+.side{display:flex;flex-direction:column;gap:16px;}
+.sidecard{background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px 16px;}
+.side-h{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;
+  color:var(--muted);font-weight:600;margin:0 0 8px;}
+.side-about{margin:0;font-size:.9rem;color:var(--muted);line-height:1.55;}
+.side-list{list-style:none;margin:0;padding:0;}
+.side-list li{border-bottom:1px solid var(--line);}
+.side-list li:last-child{border-bottom:none;}
+.side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
+.side-list a:hover{color:var(--accent);text-decoration:none;}
+.browse{font-size:.9rem;}
+.br-b{display:flex;width:100%;align-items:baseline;gap:8px;background:none;
+  border:0;padding:5px 6px;border-radius:7px;cursor:pointer;color:var(--ink);
+  font:inherit;text-align:left;}
+.br-b:hover{background:var(--code-bg);}
+.br-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
+.br-b[aria-pressed="true"] .br-n{color:inherit;opacity:.8;}
+.br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+.br-mon{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-mon:first-of-type{border-top:0;margin-top:0;}
+.br-mon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+  gap:8px;padding:5px 6px;border-radius:7px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
+  color:var(--muted);}
+.br-mon>summary::-webkit-details-marker{display:none;}
+.br-mon>summary::before{content:"\25B8";transition:transform .15s ease;
+  display:inline-block;color:var(--accent);
+  /* the summary is monospace, and Consolas has no U+25B8 - it renders as
+     tofu unless the marker gets a font stack that actually carries it */
+  font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
+.br-mon[open]>summary::before{transform:rotate(90deg);}
+.br-mon>summary:hover{background:var(--code-bg);color:var(--ink);}
+.br-wk{margin:2px 0 6px;padding-left:12px;}
+.br-wk .br-b{font-size:.85rem;}
+.br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
+@media (prefers-reduced-motion:reduce){.br-mon>summary::before{transition:none;}}
+.side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
+.side-stats dt{color:var(--muted);font-size:.84rem;}
+.side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
+  align-self:baseline;}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:12px;}
+  .side{margin-top:30px;}
+}
+
+/* day-page nav */
+.daynav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
+.backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;}
+</style>
+</head>
+<body>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-12" data-week="2026-11-30"><header class="day-head"><h2 class="day-date">Thursday, Dec 3, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Google releases Gemini 4 Live and Gemini 4 Live Translate: real-time voice cut to 0.39 s first audio</h3><p>Google announced two new real-time audio models. Gemini 4 Live cuts time to first audio to 0.39 seconds, more than three times faster than Gemini 3.8 Live, and adds an optional high thinking level for multi-step tool use; Google reports 79.6% on Tau Voice v2, up from 65.1%. It also adds custom voice replication, proactive video and more than 2,000 preset voices. Gemini 4 Live Translate roughly halves the delay before translation starts, from over three seconds to under two, across 70+ languages. Both are rolling out in Google AI Studio and the Gemini Live API; the benchmark figures are Google&#x27;s own.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">blog.google</span><a class="src-title" href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate">Gemini 4 Live and Gemini 4 Live Translate</a><span class="ts">2026-12-02</span></li></ul></details></article><article class="story"><h3>Ai2 releases MolmoWeb 2, open visual web agents trained with reinforcement learning</h3><p>Ai2 released MolmoWeb 2, a family of visual web-browsing agents in three sizes from 4B to 27B, with weights, training data, training code, the data pipeline and the evaluation harness all public. The models build on Qwen3.5 and add reinforcement learning on live websites after two supervised stages, with a model judge scoring task success. Ai2 reports the 27B model fully completes 46.0% of complex tasks on the Odysseys benchmark, ahead of Claude Opus 4.6&#x27;s reported 44.5%, and refuses 95.5% of harmful requests on WebTailBench-Refusals. It is one of the few web agents where the whole recipe, not just the weights, is open.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">allenai.org</span><a class="src-title" href="https://allenai.org/blog/molmoweb2">Introducing MolmoWeb 2: Advancing open visual web agents with reinforcement learning</a><span class="ts">2026-12-02</span></li><li class="src"><span class="sid">huggingface.co</span><a class="src-title" href="https://huggingface.co/blog/allenai/molmoweb2">Introducing MolmoWeb 2 (Hugging Face blog)</a><span class="ts">2026-12-02</span></li></ul></details></article><article class="story"><h3>OpenAI research: business use of frontier reasoning models grew 3.5x per user in seven months</h3><p>OpenAI Economic Research reports that between April 20 and November 22, weekly requests to its large reasoning models per active business user rose 3.5x, while all requests per user rose only 1.4x. Engineering, IT and research departments lean hardest on the frontier models. Across 19 departments, those where GPT-5.6 improved most on the GDPval benchmark saw faster growth in frontier-model usage, a correlation of 0.34. It is OpenAI&#x27;s own usage data, but it is a rare look at whether capability gains actually change what businesses buy.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">openai.com</span><a class="src-title" href="https://openai.com/index/the-demand-for-frontier-intelligence">The demand for frontier intelligence</a><span class="ts">2026-12-03 01:30 IST</span></li></ul></details></article><article class="story"><h3>Mistral publishes Keyrings, a watermark for LLM text that leaves outputs unchanged, plus a stronger detector</h3><p>Mistral described Keyrings, a sampling-time watermark that picks each token with secret-keyed Gumbel noise so the output distribution stays exactly the model&#x27;s own, and TextOrca, a detector that returns a conservative p-value without calibration. Holding several hidden keyrings and choosing one per request restores diversity across repeated prompts, a known weakness of keyed watermarks. Mistral reports 91–95% detection at a 0.1% false-positive rate on 256-token outputs, ahead of SynthID-Text and TextSeal at matched diversity cost, with no measurable quality loss; it also works under speculative decoding, and the guarantees are proved in Lean 4. A companion post covers Mistral&#x27;s broader content-authenticity tooling.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">mistral.ai</span><a class="src-title" href="https://mistral.ai/news/keyrings-textorca-watermark">Keyrings and TextOrca: a diversity-preserving, distortion-free watermark and a stronger detector</a><span class="ts">2026-12-02</span></li><li class="src"><span class="sid">mistral.ai</span><a class="src-title" href="https://mistral.ai/news/content-authenticity">Content authenticity and detection tools for generative AI transparency</a><span class="ts">2026-12-02</span></li></ul></details></article><article class="story"><h3>Google trains DeepSeek-V3 671B on 8,192 Ironwood TPUs at 45–57% model FLOPs utilization</h3><p>Google Cloud published the second part of its mixture-of-experts training benchmark on Ironwood (TPU7x): DeepSeek-V3 671B pretraining at 4,997, 4,790 and 3,689 tokens per second per chip on 2,048, 4,096 and 8,192 chips, at 57%, 55% and 45% effective model FLOPs utilization. The gains came from batch-split scheduling that hides chip-to-chip communication under compute, tighter memory buffers sized to the tokens actually routed to each expert, and quantization fused into the matmul and attention kernels. It is a vendor benchmark, but a detailed public recipe for large MoE training on non-NVIDIA hardware.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">developers.googleblog.com</span><a class="src-title" href="https://developers.googleblog.com/benchmarking-moe-training-on-ironwood-part-2-pursuing-peak-performance">Benchmarking MoE Training on Ironwood, Part 2: Pursuing peak performance</a><span class="ts">2026-12-02</span></li></ul></details></article><article class="story"><h3>Eight tech companies back the US push to migrate to post-quantum cryptography</h3><p>Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI and Oracle issued a joint statement supporting US government guidance to move to NIST&#x27;s post-quantum cryptography standards and to speed up the migration. The statement is short and sets no new dates. It lands a day after Anthropic&#x27;s lattice-cryptography results and alongside a WireGuard announcement of a post-quantum version of the VPN protocol.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">anthropic.com</span><a class="src-title" href="https://www.anthropic.com/news/joint-statement-post-quantum-cryptography">Joint statement on transition to post-quantum cryptography</a><span class="ts">2026-12-02</span></li><li class="src"><span class="sid">lists.zx2c4.com</span><a class="src-title" href="https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html">Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth</a><span class="ts">2026-12-03</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Frontier releases</div><ul class="beat-items"><li class="beat-item"><a href="https://mistral.ai/news/glm-5-4">GLM-5.4 available on Mistral Cloud (EU endpoints, $1.40 / $4.40 per M tokens, same list price as GLM-5.3)</a><span class="sid">mistral.ai</span></li><li class="beat-item"><a href="https://openrouter.ai/z-ai/glm-5.4">GLM 5.4 listed on OpenRouter ($1.4 / $4.4 per M tokens)</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://openai.com/index/bringing-dots-to-more-people-in-chatgpt">Dots, ChatGPT&#x27;s proactive assistant, now on Plus worldwide and in the EEA, UK and Switzerland</a><span class="sid">openai.com</span></li><li class="beat-item"><a href="https://openrouter.ai/recursive/flint-v1.1:free">Recursive Flint 1.1 listed free on OpenRouter</a><span class="sid">openrouter.ai</span></li></ul></div><div class="beat"><div class="beat-name">Inference &amp; serving</div><ul class="beat-items"><li class="beat-item"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12938">b12938: llama.cpp adds support for Amazon Ergo</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://github.com/huggingface/transformers/releases/tag/v5.25.1">Patch release v5.25.1 (Transformers; Gemma 4 tensor-parallel fix, tokenizer control-token sanitization)</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12935">b12935: llama.cpp adds an Olala chat parser</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://pytorch.org/blog/torchcodec-1-0-the-media-layer-of-pytorch">TorchCodec 1.0: the media layer of PyTorch</a><span class="sid">pytorch.org</span></li><li class="beat-item"><a href="https://developer.nvidia.com/blog/run-low-latency-quantum-workloads-on-nvidia-groq-3-lpx">Run Low-Latency Quantum Workloads on NVIDIA Groq 3 LPX</a><span class="sid">developer.nvidia.com</span></li></ul></div><div class="beat"><div class="beat-name">Research</div><ul class="beat-items"><li class="beat-item"><a href="https://arxiv.org/abs/2612.01990v1">RIVET: Router-Informed, Verifier-Guided Expert Tailoring for MoE Self-Speculative Decoding</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.02036v1">SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.01177v1">QWER: Quantized Weights and Errors in Reasoning at Three Bits</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.01233v1">AttnEx: Sparse-Attention Indexing with Per-Layer Head Allocation and Streaming Top-k</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.03418v1">LoopD: Diffusion Drafting for Looped Language Models</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.02985v1">LinearSpec: Drafting from the Target&#x27;s Memory for Long-Context Speculative Decoding in Hybrid VLMs</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.03029v1">Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.01267v2">How Do Recurrent and Attention Layers Divide Labor in Hybrid Language Models?</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.03052v1">Strassen-Winograd Matrix Multiplies and Apple Silicon</a><span class="sid">arxiv.org</span></li><li class="beat-item"><a href="https://arxiv.org/abs/2612.03585v1">Layer-Streamed QLoRA: does streaming the model one layer at a time match standard QLoRA?</a><span class="sid">arxiv.org</span></li></ul></div><div class="beat"><div class="beat-name">Benchmarks</div><ul class="beat-items"><li class="beat-item"><a href="https://huggingface.co/blog/ServiceNow-AI/eva-bench-goes-multilingual">EVA-Bench goes multilingual: what English scores don&#x27;t tell you</a><span class="sid">huggingface.co</span></li><li class="beat-item"><a href="https://huggingface.co/blog/voice-code-bench">Voice Code Bench joins the Open ASR Leaderboard</a><span class="sid">huggingface.co</span></li></ul></div><div class="beat"><div class="beat-name">Multimodal generation</div><ul class="beat-items"><li class="beat-item"><a href="https://huggingface.co/baidu/Unlimited-SVG">Baidu&#x27;s Unlimited SVG generates SVGs from images stroke by stroke</a><span class="sid">huggingface.co</span></li><li class="beat-item"><a href="https://bfl.ai/blog/textur1-graswald">FLUX 3 Image powers Graswald AI&#x27;s TEXTUR 1 for on-model fashion imagery</a><span class="sid">bfl.ai</span></li></ul></div><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.dwarkesh.com/p/no-internal-external-gap">Anthropic and OpenAI should release their secret internal models (Dwarkesh Patel essay, 595 HN points)</a><span class="sid">dwarkesh.com</span></li><li class="beat-item"><a href="https://www.interconnects.ai/p/podcast-21-amazons-ergo-open-model">Interconnects podcast #21: Amazon&#x27;s Ergo open model, US-China gap, 2027 RSI predictions</a><span class="sid">interconnects.ai</span></li><li class="beat-item"><a href="https://subq.ai/">SubQSavant claims a 4M-token context window</a><span class="sid">subq.ai</span></li><li class="beat-item"><a href="https://praveenperera.com/blog/tla-model-checking-4600x-faster-on-a-gpu">Show HN: Warpspec, TLA+ model checking on a GPU, 4,600x faster than TLC</a><span class="sid">praveenperera.com</span></li></ul></div></div></section><nav class="daynav"><a href="2026-12-02.html">&larr; 2026-12-02</a><a class="backlink" href="../index.html">all days</a><span></span></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/blog">Blog</a> &middot; <a href="../bench.html">Model Bench</a></div></footer></main></div>
+
+</body>
+</html>
