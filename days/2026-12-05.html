@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Signal — a daily curated brief on AI models, infrastructure, and research">
+<title>AI Signal — 2026-12-05</title>
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+    --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+    --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+  --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+  --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+}
+:root[data-theme="light"]{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+*{box-sizing:border-box}
+body,.ai-signal{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 64px;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;}
+.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:860px;margin:0 auto;padding:12px 24px 10px;}
+.wordmark{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-weight:600;letter-spacing:.12em;font-size:.86rem;text-align:center;
+  text-transform:uppercase;color:var(--ink);}
+.cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
+@keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
+  scrollbar-width:thin;}
+.chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+
+/* day section */
+.day{padding-top:34px;}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;
+  margin-bottom:22px;}
+.day-date{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:500;font-size:1.5rem;margin:0;}
+.day-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);text-align:right;
+  font-variant-numeric:tabular-nums;max-width:44%;}
+@media (max-width:560px){
+  .day-head{flex-direction:column;gap:4px;}
+  .day-stats{text-align:left;max-width:100%;}
+}
+
+.eyebrow{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;
+  color:var(--muted);margin:26px 0 12px;}
+
+/* urgent / open pitch */
+.urgent{background:var(--urgent-bg);border-left:3px solid var(--urgent);
+  border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 8px;}
+.urgent-eyebrow{color:var(--urgent);margin:0 0 6px;}
+.urgent-title{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.15rem;margin:0 0 6px;color:var(--ink);}
+.urgent .why{margin:0 0 8px;color:var(--ink);font-size:.95rem;}
+.urgent-link{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--urgent);}
+
+/* story card */
+.story{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin:0 0 16px;}
+.story h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:600;font-size:clamp(1.35rem,4.5vw,1.75rem);line-height:1.22;
+  text-wrap:balance;margin:0 0 10px;}
+.story p{margin:0 0 10px;max-width:68ch;}
+.story p:last-of-type{margin-bottom:0;}
+
+/* details / sources */
+.deeper{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+.deeper>summary,.mesh>summary{list-style:none;cursor:pointer;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.75rem;
+  letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.deeper>summary::-webkit-details-marker,
+.mesh>summary::-webkit-details-marker{display:none;}
+.deeper>summary::before,.mesh>summary::before{content:"\25B8";
+  color:var(--accent);transition:transform .18s ease;display:inline-block;}
+.deeper[open]>summary::before,.mesh[open]>summary::before{transform:rotate(90deg);}
+@media (prefers-reduced-motion:reduce){
+  .deeper>summary::before,.mesh>summary::before{transition:none;}
+}
+.src-list{list-style:none;margin:12px 0 0;padding:0;counter-reset:src;}
+.src{display:flex;align-items:baseline;gap:10px;padding:5px 0 5px 26px;
+  flex-wrap:wrap;counter-increment:src;position:relative;}
+.src::before{content:counter(src) ".";position:absolute;left:0;top:5px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.7rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.sid{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.66rem;
+  background:var(--line);color:var(--muted);padding:2px 6px;border-radius:5px;
+  letter-spacing:.02em;white-space:nowrap;}
+.src-title{flex:1;min-width:60%;}
+.ts{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.68rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* by beat */
+.beats{display:flex;flex-direction:column;gap:16px;}
+.beat-name{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:2px 8px;display:inline-block;margin-bottom:8px;}
+.beat-items{list-style:none;margin:0;padding:0;}
+.beat-item{padding:6px 0 6px 16px;border-bottom:1px solid var(--line);
+  position:relative;display:block;max-width:none;}
+.beat-item::before{content:"\25B8";position:absolute;left:0;top:6px;
+  color:var(--accent);font-size:.8rem;}
+.beat-item .sid{margin-left:8px;}
+.beat-note{padding:5px 0 5px 16px;color:var(--muted);font-size:.85rem;
+  border-bottom:1px solid var(--line);}
+.beat-note:last-child{border-bottom:none;}
+.beat-item:last-child{border-bottom:none;}
+
+/* mesh + passthrough */
+.mesh{margin-top:30px;}
+.mesh-body{color:var(--muted);font-size:.85rem;margin-top:10px;}
+.mesh-body code,.story code,.beat-item code,.mesh-body strong{
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.9em;}
+.mesh-body ul{margin:6px 0;padding-left:18px;}
+.passthrough{color:var(--muted);font-size:.9rem;margin:12px 0;}
+.lede{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.08rem;color:var(--ink);max-width:68ch;margin:4px 0 6px;}
+.pt-title{font-weight:600;}
+
+/* footer */
+.foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.72rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.topnav{margin-top:8px;font-size:.85rem;}
+.topnav a{color:var(--muted);text-decoration:none;}
+.topnav a:hover{color:var(--accent);}
+.foot-links{margin-top:6px;}
+.foot-links a{color:var(--muted);}
+.foot-links a:hover{color:var(--accent);}
+
+/* index rows */
+.idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx-row{display:grid;grid-template-columns:150px 1fr auto;gap:14px;
+  align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
+  color:var(--ink);}
+.idx-row:hover{text-decoration:none;background:var(--surface);}
+.idx-row[hidden]{display:none;}
+.idx-tools{margin:20px 0 0;}
+.idx-search{width:100%;padding:9px 11px;border:1px solid var(--line);
+  border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;}
+.idx-count{margin:5px 0 0;color:var(--muted);font-size:.78rem;}
+.idx-date{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+.idx-head{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.05rem;line-height:1.35;}
+.idx-row:hover .idx-head{color:var(--accent);}
+.idx-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+@media (max-width:560px){
+  .idx-row{grid-template-columns:1fr;gap:3px;}
+  .idx-stats{display:none;}
+}
+
+/* index: wide two-column layout (feed + metadata sidebar) */
+.wrap.wide{max-width:1200px;}
+.topbar-inner.wide{max-width:1200px;}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;
+  align-items:start;padding-top:26px;}
+.layout .idx{margin-top:0;}
+.side{display:flex;flex-direction:column;gap:16px;}
+.sidecard{background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px 16px;}
+.side-h{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;
+  color:var(--muted);font-weight:600;margin:0 0 8px;}
+.side-about{margin:0;font-size:.9rem;color:var(--muted);line-height:1.55;}
+.side-list{list-style:none;margin:0;padding:0;}
+.side-list li{border-bottom:1px solid var(--line);}
+.side-list li:last-child{border-bottom:none;}
+.side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
+.side-list a:hover{color:var(--accent);text-decoration:none;}
+.browse{font-size:.9rem;}
+.br-b{display:flex;width:100%;align-items:baseline;gap:8px;background:none;
+  border:0;padding:5px 6px;border-radius:7px;cursor:pointer;color:var(--ink);
+  font:inherit;text-align:left;}
+.br-b:hover{background:var(--code-bg);}
+.br-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
+.br-b[aria-pressed="true"] .br-n{color:inherit;opacity:.8;}
+.br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+.br-mon{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-mon:first-of-type{border-top:0;margin-top:0;}
+.br-mon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+  gap:8px;padding:5px 6px;border-radius:7px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
+  color:var(--muted);}
+.br-mon>summary::-webkit-details-marker{display:none;}
+.br-mon>summary::before{content:"\25B8";transition:transform .15s ease;
+  display:inline-block;color:var(--accent);
+  /* the summary is monospace, and Consolas has no U+25B8 - it renders as
+     tofu unless the marker gets a font stack that actually carries it */
+  font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
+.br-mon[open]>summary::before{transform:rotate(90deg);}
+.br-mon>summary:hover{background:var(--code-bg);color:var(--ink);}
+.br-wk{margin:2px 0 6px;padding-left:12px;}
+.br-wk .br-b{font-size:.85rem;}
+.br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
+@media (prefers-reduced-motion:reduce){.br-mon>summary::before{transition:none;}}
+.side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
+.side-stats dt{color:var(--muted);font-size:.84rem;}
+.side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
+  align-self:baseline;}
+@media (max-width:960px){
+  .layout{grid-template-columns:1fr;gap:12px;}
+  .side{margin-top:30px;}
+}
+
+/* day-page nav */
+.daynav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
+.backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;}
+</style>
+</head>
+<body>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-12" data-week="2026-11-30"><header class="day-head"><h2 class="day-date">Saturday, Dec 5, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>OpenAI posts AI-generated manuscripts claiming to disprove the smooth four-dimensional Poincaré conjecture</h3><p>OpenAI added six manuscripts and a Lean formalization to its public math repository, the lead paper titled &quot;Exotic four-spheres detected by Khovanov homology&quot;. It claims to construct smooth manifolds that look exactly like the four-sphere to every topological test yet are not smoothly the standard one, which would settle one of geometric topology&#x27;s best-known open problems in the negative. OpenAI says the work was produced by an unnamed internal model and describes the collection as raw research data at different stages of verification, warning that unformalized results could contain errors. The Lean artifact targets only the core negation of the conjecture, not the papers&#x27; wider claims; no independent mathematician has yet checked the proof.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/openai/math/blob/main/preprints/Exotic-four-spheres-detected-by-Khovanov-homology-December-4-2026/paper.pdf">Exotic four-spheres detected by Khovanov homology (preprint PDF)</a><span class="ts">2026-12-04</span></li><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/openai/math">openai/math repository README</a><span class="ts">2026-12-04</span></li><li class="src"><span class="sid">newscientist.com</span><a class="src-title" href="https://www.newscientist.com/article/2602472-openai-solved-a-huge-problem-in-computer-science-and-didnt-even-notice">OpenAI&#x27;s matrix multiplication paper solved a harder problem in computer science (New Scientist)</a><span class="ts">2026-12-04</span></li></ul></details></article><article class="story"><h3>Bitcoin falls below $50,000 as the NSA&#x27;s AI-cryptanalysis warning spreads to markets</h3><p>Bitcoin dropped below $50,000 for the first time in two years, trading around $48,256, after the NSA urged an immediate move to post-quantum cryptography and said frontier AI companies had disclosed discoveries affecting some cryptosystems in use. Glassnode called Thursday bitcoin&#x27;s largest capitulation day on record, with about $4 billion in realized losses. Bruce Schneier reads the NSA&#x27;s guidance, which excludes elliptic curves other than P-384 and P-521, as a hint that 256-bit elliptic-curve cryptography (P-256, Curve25519) has been weakened, though not necessarily in a way that exposes running systems. The NSA and CISA say there is no immediate, widespread threat.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">cnbc.com</span><a class="src-title" href="https://www.cnbc.com/2026/12/04/bitcoin-price-today-quantum-fears.html">Bitcoin drops below $50k on fears AI will crack its encryption (CNBC)</a><span class="ts">2026-12-04</span></li><li class="src"><span class="sid">schneier.com</span><a class="src-title" href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">NSA urging rapid transition to post-quantum cryptography (Schneier on Security)</a><span class="ts">2026-12-03</span></li><li class="src"><span class="sid">an.dywa.ng</span><a class="src-title" href="https://an.dywa.ng/ecc.html">Did AI rediscover a cryptographic attack NSA had known since 2015?</a><span class="ts">2026-12-04</span></li><li class="src"><span class="sid">gotpqc.com</span><a class="src-title" href="https://www.gotpqc.com/">Got PQC?</a><span class="ts">2026-12-04</span></li></ul></details></article><article class="story"><h3>Anthropic publishes its pretraining-loss curve and argues loss alone is a weak brake on frontier AI</h3><p>Anthropic chief science officer Jared Kaplan answered OpenAI chief scientist Jakub Pachocki&#x27;s proposal that labs pace the frontier with shared limits on pretraining loss by publishing Anthropic&#x27;s own loss curve. Kaplan backs shared pacing measures but lists three flaws in loss as the basis for a limit: it misses capability gains from reinforcement learning, it is easy to game, and capping only pretraining would push labs toward more RL. He also discloses that most Claude models Anthropic released this year, including frontier ones, were trained with under 1e26 FLOPs.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">anthropic.com</span><a class="src-title" href="https://www.anthropic.com/research/measuring-capabilities-pacing-frontier">Measuring model capabilities for pacing the frontier</a><span class="ts">2026-12-04</span></li></ul></details></article><article class="story"><h3>WSJ: OpenAI is missing its fourth-quarter revenue targets, setting off a tech sell-off</h3><p>OpenAI is lagging its internal revenue targets for the final quarter of the year, according to the Wall Street Journal as reported by the Guardian, mostly because GPT-6.2&#x27;s debut was lacklustre; sales have been hard to grow since September. The report weighed on tech stocks and adds pressure ahead of a possible OpenAI listing. OpenAI has not published figures; this rests on the WSJ&#x27;s reporting.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">theguardian.com</span><a class="src-title" href="https://www.theguardian.com/technology/2026/dec/04/openai-missing-revenue-targets-tech-sell-off">Fears over OpenAI missing revenue targets prompt tech sell-off (The Guardian)</a><span class="ts">2026-12-04</span></li><li class="src"><span class="sid">futurism.com</span><a class="src-title" href="https://futurism.com/artificial-intelligence/openai-financial-trouble">OpenAI Is Struggling to Raise Capital: &quot;Air has come out of the bubble&quot; (Futurism)</a><span class="ts">2026-12-04</span></li></ul></details></article><article class="story"><h3>Security researcher says Claude still falls for jailbreaks Anthropic marked as resolved</h3><p>In an IEEE Spectrum opinion piece, security researcher David Kuszmar, who worked on jailbreak techniques with Carnegie Mellon&#x27;s SEI CERT, says Claude remained vulnerable word-for-word to an exploit he calls Inception shortly before Anthropic&#x27;s IPO, although Anthropic had marked his earlier disclosure as resolved. He says Anthropic did not reply to his renewed report or press questions. This is one researcher&#x27;s account; Anthropic has not responded publicly.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">spectrum.ieee.org</span><a class="src-title" href="https://spectrum.ieee.org/anthropic-ipo-security">Claude still falls for old jailbreak exploits</a><span class="ts">2026-12-04 23:33 IST</span></li></ul></details></article><article class="story"><h3>NVIDIA says agent-tuned NIM profiles get up to 2x throughput from the same open models</h3><p>NVIDIA reports that NIM serving profiles found by an automated, agent-driven tuning workflow deliver up to twice the output-token throughput per GPU of the same model on its default open-source engine, with a geometric-mean gain of 1.39x across 37 open models on B200, H200 and GB300 NVL72 systems. The tuning holds weights, precision and GPU count fixed and changes only runtime settings such as FP8 KV cache, batching, CUDA graph sizes and speculative decoding. The figures are NVIDIA&#x27;s own.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">developer.nvidia.com</span><a class="src-title" href="https://developer.nvidia.com/blog/how-nvidia-nim-tuning-delivers-2x-throughput-for-open-models">How NVIDIA NIM Tuning Delivers 2x Throughput for Open Models</a><span class="ts">2026-12-04</span></li></ul></details></article><article class="story"><h3>Artificial Analysis scores MiniMax-M4 at 47, above average but slow and very verbose</h3><p>Artificial Analysis&#x27;s first independent run puts MiniMax-M4 at 47 on its Intelligence Index, ranking it 41st of 99 models and above the median of 43 for its price band. It is slow, at 16.9 minutes per index task against a 12.7-minute median, and very verbose, producing 143 million output tokens during the evaluation, about twice the median. Artificial Analysis still lists it as a proprietary model, since MiniMax has not yet released the weights.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">artificialanalysis.ai</span><a class="src-title" href="https://artificialanalysis.ai/models/minimax-m4">Minimax M4 Benchmarks on Artificial Analysis</a><span class="ts">2026-12-04</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Frontier releases</div><ul class="beat-items"><li class="beat-item"><a href="https://openrouter.ai/anthropic/claude-mythos-5.1">New on OpenRouter: Anthropic: Claude Mythos 5.1 (bring-your-own-key only)</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://openrouter.ai/openai/gpt-5.6-cyber">New on OpenRouter: OpenAI: GPT-5.6 Cyber</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://openrouter.ai/stealth/tinsel-alpha">New on OpenRouter: Tinsel Alpha</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://openrouter.ai/amazon/nova-2-lite-v1">Price change on OpenRouter: Amazon: Nova 2 Lite</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://openai.com/index/expanding-ai-access-california-government">Expanding AI access for California&#x27;s public servants</a><span class="sid">openai.com</span></li></ul></div><div class="beat"><div class="beat-name">Open weights</div><ul class="beat-items"><li class="beat-item"><a href="https://github.com/unslothai/unsloth/releases/tag/v0.1.929-beta">Qwen4-35B-A3B lands in Unsloth with Dynamic GGUFs from about 9.3 GB</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://openrouter.ai/qwen/qwen4-35b-a3b">New on OpenRouter: Qwen: Qwen4 35B A3B</a><span class="sid">openrouter.ai</span></li><li class="beat-item"><a href="https://huggingface.co/blog/MultiverseComputingCAI/ash-a-compact-robot-model">Ash: a compact physical-AI model for the edge (Multiverse Computing)</a><span class="sid">huggingface.co</span></li></ul></div><div class="beat"><div class="beat-name">Inference &amp; serving</div><ul class="beat-items"><li class="beat-item"><a href="https://github.com/ollama/ollama/releases/tag/v0.40.21">Ollama v0.40.21 adds Qwen4-35B-A3B; v0.40.22-rc0 follows</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://github.com/vllm-project/vllm/releases/tag/v0.35.0rc1">vLLM v0.35.0rc1: flashinfer 0.7.6.post1 bump to restore SM90</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b12992">llama.cpp b12992–b13002 and v1.1.1 (OpenVINO Q2_0 and NPU improvements)</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://developer.nvidia.com/blog/measure-gpu-compute-efficiency-at-scale-with-nvidia-tensor-flop-utilization">Measure GPU Compute Efficiency at Scale with NVIDIA Tensor Flop Utilization</a><span class="sid">developer.nvidia.com</span></li><li class="beat-item"><a href="https://pytorch.org/blog/building-the-open-intelligence-layer-quarterly-progress-across-pytorch-foundation-projects">Building the Open Intelligence Layer: quarterly progress across PyTorch Foundation projects</a><span class="sid">pytorch.org</span></li></ul></div><div class="beat"><div class="beat-name">Pricing &amp; economics</div><ul class="beat-items"><li class="beat-item"><a href="https://openai.com/business/customer-stories/sierra-internal-ai-codex">Sierra completes 3 months of work in 2 days with Codex</a><span class="sid">openai.com</span></li><li class="beat-item"><a href="https://www.reddit.com/r/googlecloud/comments/1yazk1p/google_sent_me_to_collections_20min_vertex_ai">Google sent me to collections: GCP&#x27;s 20-min AI alert fired 10h late ($76K bill)</a><span class="sid">reddit.com</span></li></ul></div><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html">I just heard from a reliable source that ECC P-256 was broken</a><span class="sid">schneier.com</span></li><li class="beat-item"><a href="https://blog.hboeck.de/archives/910-How-I-almost-found-the-eMudhra-d4-Private-Key.html">How I almost found the eMudhra d=4 Private Key</a><span class="sid">blog.hboeck.de</span></li><li class="beat-item"><a href="https://echo.ls/dots-cwc">My OpenAI Dot made a discovery without me asking</a><span class="sid">echo.ls</span></li><li class="beat-item"><a href="https://dmitryfrank.com/articles/ai_for_coding_in_2026">The spectrum between coding and vibe coding</a><span class="sid">dmitryfrank.com</span></li><li class="beat-item"><a href="https://www.noemamag.com/intellectual-debt-after-generative-ai">Intellectual Debt After Generative AI</a><span class="sid">noemamag.com</span></li><li class="beat-item"><a href="https://www.harvardmagazine.com/ai/ai-legal-responsibility">Who is accountable for the acts of AI systems?</a><span class="sid">harvardmagazine.com</span></li><li class="beat-item"><a href="https://github.com/needlestack/lest-c64">C64 3D first-person game written in assembly by an LLM</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://simonwillison.net/2026/Dec/4/datasette-lite">Datasette in WebAssembly using Datasette Lite (Datasette Advent Day 4)</a><span class="sid">simonwillison.net</span></li></ul></div></div></section><nav class="daynav"><a href="2026-12-04.html">&larr; 2026-12-04</a><a class="backlink" href="../index.html">all days</a><span></span></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/blog">Blog</a> &middot; <a href="../bench.html">Model Bench</a></div></footer></main></div>
+
+</body>
+</html>
