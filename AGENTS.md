@@ -1,5 +1,7 @@
 # AI Signal project instructions
 
+**Agent work split:** Codex CLI and Antigravity do the building, split by task complexity; Claude plans and reviews; any subagent or session starts on Sonnet and moves to Opus only for a complex task.
+
 This repository contains only the public static site. The editorial pipeline, research inputs, credentials, and source datasets remain private and must not be added here.
 
 - Preserve existing editions and source links unless the task explicitly changes them.
