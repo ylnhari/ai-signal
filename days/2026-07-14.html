@@ -50,8 +50,7 @@ a:hover{text-decoration:underline;}
 .cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
 @keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
-  scrollbar-width:thin;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;}
 .chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
   border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -164,6 +163,7 @@ a:hover{text-decoration:underline;}
 
 /* index rows */
 .idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx[hidden]{display:none;}
 .idx-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;
   align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
   color:var(--ink);}
@@ -220,51 +220,57 @@ a:hover{text-decoration:underline;}
 .side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
 .side-list a:hover{color:var(--accent);text-decoration:none;}
 .browse{font-size:.9rem;}
-.br-b{display:flex;width:100%;align-items:baseline;gap:8px;background:none;
-  border:0;padding:5px 6px;border-radius:7px;cursor:pointer;color:var(--ink);
-  font:inherit;text-align:left;}
-.br-b:hover{background:var(--code-bg);}
-.br-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
-.br-b[aria-pressed="true"] .br-n{color:inherit;opacity:.8;}
 .br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
-.br-mon{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
-.br-mon:first-of-type{border-top:0;margin-top:0;}
-.br-mon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+.br-yr{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-yr:first-of-type{border-top:0;margin-top:0;padding-top:0;}
+.br-yr>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
   gap:8px;padding:5px 6px;border-radius:7px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
   color:var(--muted);}
-.br-mon>summary::-webkit-details-marker{display:none;}
-.br-mon>summary::before{content:"\25B8";transition:transform .15s ease;
+.br-yr>summary::-webkit-details-marker{display:none;}
+.br-yr>summary::before{content:"\25B8";transition:transform .15s ease;
   display:inline-block;color:var(--accent);
   /* the summary is monospace, and Consolas has no U+25B8 - it renders as
      tofu unless the marker gets a font stack that actually carries it */
   font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
-.br-mon[open]>summary::before{transform:rotate(90deg);}
-.br-mon>summary:hover{background:var(--code-bg);color:var(--ink);}
-.br-wk{margin:2px 0 6px;padding-left:12px;}
-.br-wk .br-b{font-size:.85rem;}
+.br-yr[open]>summary::before{transform:rotate(90deg);}
+.br-yr>summary:hover{background:var(--bg);color:var(--ink);}
+.br-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:4px 0 6px;}
+.br-m{display:flex;align-items:baseline;justify-content:space-between;gap:4px;
+  padding:5px 8px;border-radius:7px;color:var(--ink);font-size:.82rem;
+  border:1px solid transparent;min-width:0;}
+.br-m:hover{background:var(--bg);text-decoration:none;border-color:var(--line);}
+.br-m[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+.br-m[aria-current="page"] .br-n{color:inherit;opacity:.85;}
 .br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
-@media (prefers-reduced-motion:reduce){.br-mon>summary::before{transition:none;}}
+.idx-more{margin:16px 0 0;font-size:.84rem;color:var(--muted);}
+.idx-more[hidden]{display:none;}
+.month-head{margin-bottom:14px;}
+.month-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+@media (prefers-reduced-motion:reduce){.br-yr>summary::before{transition:none;}}
 .side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
 .side-stats dt{color:var(--muted);font-size:.84rem;}
 .side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
   align-self:baseline;}
 @media (max-width:960px){
-  .layout{grid-template-columns:1fr;gap:12px;}
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px;}
   .side{margin-top:30px;}
 }
 
 /* day-page nav */
-.daynav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;
+.daynav{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 12px;margin-top:34px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
 .backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.74rem;}
 </style>
 </head>
 <body>
-<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-07" data-week="2026-07-13"><header class="day-head"><h2 class="day-date">Tuesday, Jul 14, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Nvidia: performance-per-watt is now the metric that decides AI infra profitability</h3><p>Nvidia&#x27;s argument: since power is now AI infrastructure&#x27;s hard constraint, token-generation capacity per watt — not raw throughput — is what determines revenue and profitability under a fixed power budget. The concrete numbers: GB300 NVL72 claims up to 25x performance-per-watt over Hopper on DeepSeek V4 Pro, 20x on GLM5.1, and 10x on Kimi K2.6 (an agentic-task model); Nvidia also says software optimization alone improved DeepSeek V4 performance up to 5x in one month, and its DSX MaxLPS power-management feature packs &quot;40% more GPUs within the same power budget.&quot; The more interesting framing than the numbers themselves: Nvidia pushes Pareto curves over single-point benchmarks (different workloads want different optimization targets) and cites production validation from Anthropic, OpenAI, Perplexity, and CoreWeave rather than lab-only figures. Read this as a vendor argument, not independent verification — the benchmarks are Nvidia&#x27;s own.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">blogs.nvidia.com</span><a class="src-title" href="https://blogs.nvidia.com/blog/performance-per-watt-ai-infrastructure-efficiency/">Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency</a><span class="ts">2026-07-14 20:51 IST</span></li></ul></details></article><article class="story"><h3>Codex&#x27;s encrypted sub-agent messages break local audit trails</h3><p>A regression report against OpenAI&#x27;s Codex CLI: PR #26210 (merged 2026-06-05) encrypted <code>MultiAgentV2</code> payloads for <code>spawn_agent</code>/<code>send_message</code>/<code>followup_task</code> — sound privacy hardening for delivery to the recipient model — but as a side effect it also zeroes out the local, human-readable copy of what was delegated. Parent-side rollout history, trace, and debug surfaces now show ciphertext instead of the task/message text, so after the fact there&#x27;s no way to answer &quot;what did this sub-agent get asked to do&quot; without decrypting. The reporter&#x27;s source analysis traces the exact code path (<code>InterAgentCommunication::new_encrypted()</code> initializes plaintext <code>content</code> as empty) and proposes keeping encrypted delivery while adding a separate non-encrypted audit field persisted in rollout metadata — not asking for a revert, just for auditability to survive the encryption. Genuinely relevant to anyone running multi-agent CLI setups today: encrypted-by-default sub-agent comms currently mean you lose your own audit trail.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/openai/codex/issues/28058">Regression: encrypted MultiAgentV2 messages remove readable task audit trail</a><span class="ts">2026-07-14 16:51 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.yubico.com/blog/openai-mandates-hardware-backed-passkeys-for-trusted-access-cyber-members-to-log-into-chatgpt-accounts/">OpenAI mandates hardware-backed passkeys (YubiKey) for Trusted Access Cyber members by 2026-09-01, replacing password/software-2FA fallback for frontier cyber-model access</a><span class="sid">yubico.com</span></li></ul></div></div></section><nav class="daynav"><span></span><a class="backlink" href="../index.html">all days</a><a href="2026-07-15.html">2026-07-15 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/blog">Blog</a> &middot; <a href="../bench.html">Model Bench</a></div></footer></main></div>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-07" data-week="2026-07-13"><header class="day-head"><h2 class="day-date">Tuesday, Jul 14, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Nvidia: performance-per-watt is now the metric that decides AI infra profitability</h3><p>Nvidia&#x27;s argument: since power is now AI infrastructure&#x27;s hard constraint, token-generation capacity per watt — not raw throughput — is what determines revenue and profitability under a fixed power budget. The concrete numbers: GB300 NVL72 claims up to 25x performance-per-watt over Hopper on DeepSeek V4 Pro, 20x on GLM5.1, and 10x on Kimi K2.6 (an agentic-task model); Nvidia also says software optimization alone improved DeepSeek V4 performance up to 5x in one month, and its DSX MaxLPS power-management feature packs &quot;40% more GPUs within the same power budget.&quot; The more interesting framing than the numbers themselves: Nvidia pushes Pareto curves over single-point benchmarks (different workloads want different optimization targets) and cites production validation from Anthropic, OpenAI, Perplexity, and CoreWeave rather than lab-only figures. Read this as a vendor argument, not independent verification — the benchmarks are Nvidia&#x27;s own.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">blogs.nvidia.com</span><a class="src-title" href="https://blogs.nvidia.com/blog/performance-per-watt-ai-infrastructure-efficiency/">Why Performance per Watt Is the Ultimate Metric for AI Infrastructure Efficiency</a><span class="ts">2026-07-14 20:51 IST</span></li></ul></details></article><article class="story"><h3>Codex&#x27;s encrypted sub-agent messages break local audit trails</h3><p>A regression report against OpenAI&#x27;s Codex CLI: PR #26210 (merged 2026-06-05) encrypted <code>MultiAgentV2</code> payloads for <code>spawn_agent</code>/<code>send_message</code>/<code>followup_task</code> — sound privacy hardening for delivery to the recipient model — but as a side effect it also zeroes out the local, human-readable copy of what was delegated. Parent-side rollout history, trace, and debug surfaces now show ciphertext instead of the task/message text, so after the fact there&#x27;s no way to answer &quot;what did this sub-agent get asked to do&quot; without decrypting. The reporter&#x27;s source analysis traces the exact code path (<code>InterAgentCommunication::new_encrypted()</code> initializes plaintext <code>content</code> as empty) and proposes keeping encrypted delivery while adding a separate non-encrypted audit field persisted in rollout metadata — not asking for a revert, just for auditability to survive the encryption. Genuinely relevant to anyone running multi-agent CLI setups today: encrypted-by-default sub-agent comms currently mean you lose your own audit trail.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/openai/codex/issues/28058">Regression: encrypted MultiAgentV2 messages remove readable task audit trail</a><span class="ts">2026-07-14 16:51 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.yubico.com/blog/openai-mandates-hardware-backed-passkeys-for-trusted-access-cyber-members-to-log-into-chatgpt-accounts/">OpenAI mandates hardware-backed passkeys (YubiKey) for Trusted Access Cyber members by 2026-09-01, replacing password/software-2FA fallback for frontier cyber-model access</a><span class="sid">yubico.com</span></li></ul></div></div></section><nav class="daynav"><span></span><a class="backlink" href="../index.html">all days</a><a href="2026-07-15.html">2026-07-15 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/learn/#blog">Blog</a></div></footer></main></div>
 
 </body>
 </html>

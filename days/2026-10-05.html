@@ -50,8 +50,7 @@ a:hover{text-decoration:underline;}
 .cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
 @keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
-  scrollbar-width:thin;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;}
 .chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
   border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -164,6 +163,7 @@ a:hover{text-decoration:underline;}
 
 /* index rows */
 .idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx[hidden]{display:none;}
 .idx-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;
   align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
   color:var(--ink);}
@@ -220,51 +220,57 @@ a:hover{text-decoration:underline;}
 .side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
 .side-list a:hover{color:var(--accent);text-decoration:none;}
 .browse{font-size:.9rem;}
-.br-b{display:flex;width:100%;align-items:baseline;gap:8px;background:none;
-  border:0;padding:5px 6px;border-radius:7px;cursor:pointer;color:var(--ink);
-  font:inherit;text-align:left;}
-.br-b:hover{background:var(--code-bg);}
-.br-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
-.br-b[aria-pressed="true"] .br-n{color:inherit;opacity:.8;}
 .br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
-.br-mon{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
-.br-mon:first-of-type{border-top:0;margin-top:0;}
-.br-mon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+.br-yr{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-yr:first-of-type{border-top:0;margin-top:0;padding-top:0;}
+.br-yr>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
   gap:8px;padding:5px 6px;border-radius:7px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
   color:var(--muted);}
-.br-mon>summary::-webkit-details-marker{display:none;}
-.br-mon>summary::before{content:"\25B8";transition:transform .15s ease;
+.br-yr>summary::-webkit-details-marker{display:none;}
+.br-yr>summary::before{content:"\25B8";transition:transform .15s ease;
   display:inline-block;color:var(--accent);
   /* the summary is monospace, and Consolas has no U+25B8 - it renders as
      tofu unless the marker gets a font stack that actually carries it */
   font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
-.br-mon[open]>summary::before{transform:rotate(90deg);}
-.br-mon>summary:hover{background:var(--code-bg);color:var(--ink);}
-.br-wk{margin:2px 0 6px;padding-left:12px;}
-.br-wk .br-b{font-size:.85rem;}
+.br-yr[open]>summary::before{transform:rotate(90deg);}
+.br-yr>summary:hover{background:var(--bg);color:var(--ink);}
+.br-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:4px 0 6px;}
+.br-m{display:flex;align-items:baseline;justify-content:space-between;gap:4px;
+  padding:5px 8px;border-radius:7px;color:var(--ink);font-size:.82rem;
+  border:1px solid transparent;min-width:0;}
+.br-m:hover{background:var(--bg);text-decoration:none;border-color:var(--line);}
+.br-m[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+.br-m[aria-current="page"] .br-n{color:inherit;opacity:.85;}
 .br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
-@media (prefers-reduced-motion:reduce){.br-mon>summary::before{transition:none;}}
+.idx-more{margin:16px 0 0;font-size:.84rem;color:var(--muted);}
+.idx-more[hidden]{display:none;}
+.month-head{margin-bottom:14px;}
+.month-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+@media (prefers-reduced-motion:reduce){.br-yr>summary::before{transition:none;}}
 .side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
 .side-stats dt{color:var(--muted);font-size:.84rem;}
 .side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
   align-self:baseline;}
 @media (max-width:960px){
-  .layout{grid-template-columns:1fr;gap:12px;}
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px;}
   .side{margin-top:30px;}
 }
 
 /* day-page nav */
-.daynav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;
+.daynav{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 12px;margin-top:34px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
 .backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.74rem;}
 </style>
 </head>
 <body>
-<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-10" data-week="2026-10-05"><header class="day-head"><h2 class="day-date">Monday, Oct 5, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Ollama v0.40.0 makes MLX the default runtime on Apple Silicon</h3><p>Ollama&#x27;s v0.40.0 release candidate says models now run on Apple&#x27;s MLX framework by default on Apple Silicon Macs, with MLX support extended to more model families, including Qwen and Gemma variants. The same release series also tightens how MLX tokenizers match what model publishers ship (pre-tokenizer order, split behavior, added-token handling), a correctness fix that matters when outputs are compared across runtimes. It is still labelled a release candidate (rc1 through rc3 appeared within a day), so the default may shift before a final tag.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc1">v0.40.0-rc1: mlx: match publisher tokenizer semantics (#18779)</a><span class="ts">2026-10-04 20:15 IST</span></li><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc2">v0.40.0-rc2</a><span class="ts">2026-10-04 21:18 IST</span></li><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc3">v0.40.0</a><span class="ts">2026-10-05 05:47 IST</span></li></ul></details></article><article class="story"><h3>Helion kernels beat CUTLASS and DeepGEMM in vLLM on Hopper GPUs</h3><p>PyTorch and Red Hat describe a vLLM linear backend built on Helion, a PyTorch kernel language that autotunes per input shape. On an H100, tuned FP8 and INT8 matrix-multiply kernels were 1.11 to 1.18 times faster (geometric mean) than vLLM&#x27;s default CUTLASS, FlashInfer and DeepGEMM kernels, and end-to-end serving throughput rose by more than 10% on some workloads. The gains cover small batches only (up to 32 tokens, the decoding regime), and tuning takes hours per model, so the backend ships in a Red Hat vLLM fork rather than upstream vLLM; the authors propose having users run the tuner themselves.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">pytorch.org</span><a class="src-title" href="https://pytorch.org/blog/building-a-high-performance-and-portable-vllm-linear-backend-with-helion">Building a High-Performance and Portable vLLM Linear Backend with Helion</a><span class="ts">2026-10-03 01:25 IST</span></li></ul></details></article><article class="story"><h3>Strata: a community engine for running a 125B Qwen 3.8 Flash Next on gaming GPUs</h3><p>An open-source project called Strata claims to run Qwen3.8-Flash-Next, a 125-billion-parameter mixture-of-experts model, on consumer NVIDIA and AMD cards with 12 GB or more of VRAM by spreading experts across GPU, RAM and SSD. Its README tables list 53 to 94 tokens per second on an RTX 5070 at heavily quantized levels (2 to 3 bits); the 100 tokens per second on an RTX 4090 in the Hacker News title does not appear there. These are the author&#x27;s own unreplicated numbers on aggressively compressed weights, so treat them as a lead rather than a result.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/Niko1221/Strata">Run Qwen 3.8 Flash Next (125B) on consumer hardware (RTX 4090) at 100T/s</a><span class="ts">2026-10-04 18:21 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Inference runtimes</div><ul class="beat-items"><li class="beat-item"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b11395">llama.cpp builds b11392 to b11401: routine CI changes, including a new Windows arm64 Vulkan release build</a><span class="sid">github.com</span></li></ul></div><div class="beat"><div class="beat-name">Pricing</div><ul class="beat-items"><li class="beat-item"><a href="https://openrouter.ai/deepseek/deepseek-chat-v3-0324">OpenRouter price changes for nine routes, including DeepSeek V3 0324 (input $0.25 to $0.29, output $1 to $1.14 per M tokens)</a><span class="sid">openrouter.ai</span></li></ul></div><div class="beat"><div class="beat-name">Ecosystem</div><ul class="beat-items"><li class="beat-item"><a href="https://pytorch.org/blog/new-pathway-to-pytorch-certified-associate-ptca-certification">New Pathway to PyTorch Certified Associate (PTCA) Certification</a><span class="sid">pytorch.org</span></li><li class="beat-item"><a href="https://github.com/allenv0/SCM">Show HN: AI search for every photo and every frame of video on macOS</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://blog.jetbrains.com/ai/2026/09/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes">Building a RAG pipeline for semantic code search</a><span class="sid">blog.jetbrains.com</span></li><li class="beat-item"><a href="https://writings.stephenwolfram.com/2026/09/whats-the-future-for-pure-math-research-in-the-age-of-ai">What&#x27;s the future for pure math research in the age of AI?</a><span class="sid">writings.stephenwolfram.com</span></li><li class="beat-item"><a href="https://www.404media.co/someone-torturing-llms-in-a-robot-prison-has-triggered-the-dumbest-debate-in-ai-yet">&quot;Torturing&quot; LLMs in a Robot Prison Has Triggered the Dumbest Debate in AI Yet</a><span class="sid">404media.co</span></li></ul></div></div></section><nav class="daynav"><a href="2026-10-04.html">&larr; 2026-10-04</a><a class="backlink" href="../index.html">all days</a><a href="2026-10-06.html">2026-10-06 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/blog">Blog</a> &middot; <a href="../bench.html">Model Bench</a></div></footer></main></div>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-10" data-week="2026-10-05"><header class="day-head"><h2 class="day-date">Monday, Oct 5, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Ollama v0.40.0 makes MLX the default runtime on Apple Silicon</h3><p>Ollama&#x27;s v0.40.0 release candidate says models now run on Apple&#x27;s MLX framework by default on Apple Silicon Macs, with MLX support extended to more model families, including Qwen and Gemma variants. The same release series also tightens how MLX tokenizers match what model publishers ship (pre-tokenizer order, split behavior, added-token handling), a correctness fix that matters when outputs are compared across runtimes. It is still labelled a release candidate (rc1 through rc3 appeared within a day), so the default may shift before a final tag.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc1">v0.40.0-rc1: mlx: match publisher tokenizer semantics (#18779)</a><span class="ts">2026-10-04 20:15 IST</span></li><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc2">v0.40.0-rc2</a><span class="ts">2026-10-04 21:18 IST</span></li><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/ollama/ollama/releases/tag/v0.40.0-rc3">v0.40.0</a><span class="ts">2026-10-05 05:47 IST</span></li></ul></details></article><article class="story"><h3>Helion kernels beat CUTLASS and DeepGEMM in vLLM on Hopper GPUs</h3><p>PyTorch and Red Hat describe a vLLM linear backend built on Helion, a PyTorch kernel language that autotunes per input shape. On an H100, tuned FP8 and INT8 matrix-multiply kernels were 1.11 to 1.18 times faster (geometric mean) than vLLM&#x27;s default CUTLASS, FlashInfer and DeepGEMM kernels, and end-to-end serving throughput rose by more than 10% on some workloads. The gains cover small batches only (up to 32 tokens, the decoding regime), and tuning takes hours per model, so the backend ships in a Red Hat vLLM fork rather than upstream vLLM; the authors propose having users run the tuner themselves.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">pytorch.org</span><a class="src-title" href="https://pytorch.org/blog/building-a-high-performance-and-portable-vllm-linear-backend-with-helion">Building a High-Performance and Portable vLLM Linear Backend with Helion</a><span class="ts">2026-10-03 01:25 IST</span></li></ul></details></article><article class="story"><h3>Strata: a community engine for running a 125B Qwen 3.8 Flash Next on gaming GPUs</h3><p>An open-source project called Strata claims to run Qwen3.8-Flash-Next, a 125-billion-parameter mixture-of-experts model, on consumer NVIDIA and AMD cards with 12 GB or more of VRAM by spreading experts across GPU, RAM and SSD. Its README tables list 53 to 94 tokens per second on an RTX 5070 at heavily quantized levels (2 to 3 bits); the 100 tokens per second on an RTX 4090 in the Hacker News title does not appear there. These are the author&#x27;s own unreplicated numbers on aggressively compressed weights, so treat them as a lead rather than a result.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/Niko1221/Strata">Run Qwen 3.8 Flash Next (125B) on consumer hardware (RTX 4090) at 100T/s</a><span class="ts">2026-10-04 18:21 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Inference runtimes</div><ul class="beat-items"><li class="beat-item"><a href="https://github.com/ggml-org/llama.cpp/releases/tag/b11395">llama.cpp builds b11392 to b11401: routine CI changes, including a new Windows arm64 Vulkan release build</a><span class="sid">github.com</span></li></ul></div><div class="beat"><div class="beat-name">Pricing</div><ul class="beat-items"><li class="beat-item"><a href="https://openrouter.ai/deepseek/deepseek-chat-v3-0324">OpenRouter price changes for nine routes, including DeepSeek V3 0324 (input $0.25 to $0.29, output $1 to $1.14 per M tokens)</a><span class="sid">openrouter.ai</span></li></ul></div><div class="beat"><div class="beat-name">Ecosystem</div><ul class="beat-items"><li class="beat-item"><a href="https://pytorch.org/blog/new-pathway-to-pytorch-certified-associate-ptca-certification">New Pathway to PyTorch Certified Associate (PTCA) Certification</a><span class="sid">pytorch.org</span></li><li class="beat-item"><a href="https://github.com/allenv0/SCM">Show HN: AI search for every photo and every frame of video on macOS</a><span class="sid">github.com</span></li><li class="beat-item"><a href="https://blog.jetbrains.com/ai/2026/09/building-a-rag-pipeline-for-semantic-code-search-a-developer-diary-and-field-notes">Building a RAG pipeline for semantic code search</a><span class="sid">blog.jetbrains.com</span></li><li class="beat-item"><a href="https://writings.stephenwolfram.com/2026/09/whats-the-future-for-pure-math-research-in-the-age-of-ai">What&#x27;s the future for pure math research in the age of AI?</a><span class="sid">writings.stephenwolfram.com</span></li><li class="beat-item"><a href="https://www.404media.co/someone-torturing-llms-in-a-robot-prison-has-triggered-the-dumbest-debate-in-ai-yet">&quot;Torturing&quot; LLMs in a Robot Prison Has Triggered the Dumbest Debate in AI Yet</a><span class="sid">404media.co</span></li></ul></div></div></section><nav class="daynav"><a href="2026-10-04.html">&larr; 2026-10-04</a><a class="backlink" href="../index.html">all days</a><a href="2026-10-06.html">2026-10-06 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/learn/#blog">Blog</a></div></footer></main></div>
 
 </body>
 </html>

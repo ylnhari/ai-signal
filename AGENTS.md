@@ -19,10 +19,10 @@ pages instead claim to describe *the present*, so they need re-checking:
 
 | Artifact | What goes stale | Upstream source |
 |---|---|---|
-| `index.html` sidebar, benchmark links | Links and names of external artifacts (titles drift when the target is renamed), plus edition counts and "Latest" / "Since" dates. | The linked pages themselves. |
+| `index.html` sidebar links | Links and names of external artifacts (titles drift when the target is renamed), plus edition counts and "Latest" / "Since" dates. | The linked pages themselves. |
 
 Refresh rules:
-- The benchmark pages moved to the learning portal (`ylnhari/learn`, `tools/model-bench/`); the `bench*.html` files here are redirects only.
+- Model Bench was removed on 2026-12-16 until it covers current models; the `bench*.html` files here only send visitors to the front page.
 - If `index.html` is produced by an external generator rather than hand-edited,
   fix the generator too; otherwise the next publish silently reverts the edit.
 - Verify every external link still resolves and still carries the name used here.

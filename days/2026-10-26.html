@@ -50,8 +50,7 @@ a:hover{text-decoration:underline;}
 .cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
 @keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
 @media (prefers-reduced-motion:reduce){.cursor{animation:none}}
-.chips{display:flex;gap:6px;overflow-x:auto;margin-top:10px;padding-bottom:2px;
-  scrollbar-width:thin;}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;}
 .chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
   border:1px solid var(--line);background:var(--surface);color:var(--muted);
@@ -164,6 +163,7 @@ a:hover{text-decoration:underline;}
 
 /* index rows */
 .idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx[hidden]{display:none;}
 .idx-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;
   align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
   color:var(--ink);}
@@ -220,51 +220,57 @@ a:hover{text-decoration:underline;}
 .side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
 .side-list a:hover{color:var(--accent);text-decoration:none;}
 .browse{font-size:.9rem;}
-.br-b{display:flex;width:100%;align-items:baseline;gap:8px;background:none;
-  border:0;padding:5px 6px;border-radius:7px;cursor:pointer;color:var(--ink);
-  font:inherit;text-align:left;}
-.br-b:hover{background:var(--code-bg);}
-.br-b[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);}
-.br-b[aria-pressed="true"] .br-n{color:inherit;opacity:.8;}
 .br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
-.br-mon{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
-.br-mon:first-of-type{border-top:0;margin-top:0;}
-.br-mon>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+.br-yr{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-yr:first-of-type{border-top:0;margin-top:0;padding-top:0;}
+.br-yr>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
   gap:8px;padding:5px 6px;border-radius:7px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
   color:var(--muted);}
-.br-mon>summary::-webkit-details-marker{display:none;}
-.br-mon>summary::before{content:"\25B8";transition:transform .15s ease;
+.br-yr>summary::-webkit-details-marker{display:none;}
+.br-yr>summary::before{content:"\25B8";transition:transform .15s ease;
   display:inline-block;color:var(--accent);
   /* the summary is monospace, and Consolas has no U+25B8 - it renders as
      tofu unless the marker gets a font stack that actually carries it */
   font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
-.br-mon[open]>summary::before{transform:rotate(90deg);}
-.br-mon>summary:hover{background:var(--code-bg);color:var(--ink);}
-.br-wk{margin:2px 0 6px;padding-left:12px;}
-.br-wk .br-b{font-size:.85rem;}
+.br-yr[open]>summary::before{transform:rotate(90deg);}
+.br-yr>summary:hover{background:var(--bg);color:var(--ink);}
+.br-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:4px 0 6px;}
+.br-m{display:flex;align-items:baseline;justify-content:space-between;gap:4px;
+  padding:5px 8px;border-radius:7px;color:var(--ink);font-size:.82rem;
+  border:1px solid transparent;min-width:0;}
+.br-m:hover{background:var(--bg);text-decoration:none;border-color:var(--line);}
+.br-m[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+.br-m[aria-current="page"] .br-n{color:inherit;opacity:.85;}
 .br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
-@media (prefers-reduced-motion:reduce){.br-mon>summary::before{transition:none;}}
+.idx-more{margin:16px 0 0;font-size:.84rem;color:var(--muted);}
+.idx-more[hidden]{display:none;}
+.month-head{margin-bottom:14px;}
+.month-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+@media (prefers-reduced-motion:reduce){.br-yr>summary::before{transition:none;}}
 .side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
 .side-stats dt{color:var(--muted);font-size:.84rem;}
 .side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
   align-self:baseline;}
 @media (max-width:960px){
-  .layout{grid-template-columns:1fr;gap:12px;}
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px;}
   .side{margin-top:30px;}
 }
 
 /* day-page nav */
-.daynav{display:flex;justify-content:space-between;gap:12px;margin-top:34px;
+.daynav{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 12px;margin-top:34px;
   font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
 .backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
   font-size:.74rem;}
 </style>
 </head>
 <body>
-<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-10" data-week="2026-10-26"><header class="day-head"><h2 class="day-date">Monday, Oct 26, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Self-reported: orchestrating Qwen3.8 instances through a shared ledger matches Fable 5 on hard LiveCodeBench problems</h3><p>A public GitHub repo, GVS5H (MIT code, CC BY 4.0 paper and data), describes a training-free method in which several fresh instances of one model split a coding problem and coordinate through a shared filesystem holding a plan, notes and the current solution. On the 100 most recent hard LiveCodeBench problems across eleven models, the author reports Qwen3.8 Flash Next at 93.0% pass@1 against 90.4% for Fable 5 at roughly 9% of the cost, and a local Qwen3.8-27B rising from 66.8% to 92.4%. Gains reach 25.6 points on pinned backends, but some models were unchanged or worse, and Opus 5 ran on an earlier scaffold through OpenRouter, so it is not directly comparable. Everything is self-reported by the repo author and not independently reproduced.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/slee-persis/GVS5H">Five Qwen3.8-27B models match Fable 5 Using GVS5H Harness</a><span class="ts">2026-10-25 09:26 IST</span></li></ul></details></article><article class="story"><h3>Interconnects podcast: Kimi K3.1 Pro&#x27;s mixed reception and the open-versus-closed cyber debate</h3><p>In episode 20, Nathan Lambert and Florian Brand discuss Kimi K3.1 Pro, a roughly three-trillion-parameter model whose strong benchmark scores sit against uneven user impressions and heavy serving costs. They argue that recent cyber incidents, such as the PHP vulnerability and the LiteLLM compromise, say less about open-weight risk than about the value of closed-model safeguards and trusted-access programs. Brand also describes using Meta&#x27;s Muse personal agent for shopping and paperwork, finding it useful but slow.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">interconnects.ai</span><a class="src-title" href="https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber">Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings</a><span class="ts">2026-10-25 17:19 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Research</div><ul class="beat-items"><li class="beat-item"><a href="https://twitter.com/boneGPT/status/2114035719853265264">Imagine an AI future where being banned means you are now economically useless</a><span class="sid">twitter.com</span></li></ul></div><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.businessinsider.com/apollo-ai-zero-financial-payoff-corporate-america-economic-analysis-2026-10">Apollo says AI has delivered &#x27;zero financial payoff&#x27; outside the tech industry</a><span class="sid">businessinsider.com</span></li><li class="beat-item"><a href="https://minimaxir.com/2026/10/cheap-llms">OpenAI and Anthropic cut their LLM prices by up to 80% within a few months. Why?</a><span class="sid">minimaxir.com</span></li><li class="beat-item"><a href="https://www.theregister.com/systems/2026/10/22/ibm-ceo-says-open-weight-models-are-now-irresistibly-good-and-cheap-on-prem/5304640">IBM CEO says open weight models are now irresistibly good and cheap on-prem</a><span class="sid">theregister.com</span></li><li class="beat-item"><a href="https://www.theatlantic.com/ideas/2026/10/ai-math-human-future/689133">A mathematician reads the AI future</a><span class="sid">theatlantic.com</span></li><li class="beat-item"><a href="https://www.dailycal.org/news/campus/academics/ai-use-leads-uc-berkeley-math-professor-to-see-no-point-in-grading-homework/article_bdf1eae2-c08b-491f-b9f1-81a7cea177de.html">AI use leads UC Berkeley math professor to see &#x27;no point&#x27; in grading homework</a><span class="sid">dailycal.org</span></li><li class="beat-item"><a href="https://www.techspot.com/news/114171-nikon-photography-contest-winner-loses-title-after-scientists.html">Nikon photography contest winner loses title after scientists spot signs of AI</a><span class="sid">techspot.com</span></li></ul></div></div></section><nav class="daynav"><a href="2026-10-25.html">&larr; 2026-10-25</a><a class="backlink" href="../index.html">all days</a><a href="2026-10-27.html">2026-10-27 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/blog">Blog</a> &middot; <a href="../bench.html">Model Bench</a></div></footer></main></div>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap"><section class="day" data-month="2026-10" data-week="2026-10-26"><header class="day-head"><h2 class="day-date">Monday, Oct 26, 2026</h2></header><div class="eyebrow">Top stories</div><article class="story"><h3>Self-reported: orchestrating Qwen3.8 instances through a shared ledger matches Fable 5 on hard LiveCodeBench problems</h3><p>A public GitHub repo, GVS5H (MIT code, CC BY 4.0 paper and data), describes a training-free method in which several fresh instances of one model split a coding problem and coordinate through a shared filesystem holding a plan, notes and the current solution. On the 100 most recent hard LiveCodeBench problems across eleven models, the author reports Qwen3.8 Flash Next at 93.0% pass@1 against 90.4% for Fable 5 at roughly 9% of the cost, and a local Qwen3.8-27B rising from 66.8% to 92.4%. Gains reach 25.6 points on pinned backends, but some models were unchanged or worse, and Opus 5 ran on an earlier scaffold through OpenRouter, so it is not directly comparable. Everything is self-reported by the repo author and not independently reproduced.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">github.com</span><a class="src-title" href="https://github.com/slee-persis/GVS5H">Five Qwen3.8-27B models match Fable 5 Using GVS5H Harness</a><span class="ts">2026-10-25 09:26 IST</span></li></ul></details></article><article class="story"><h3>Interconnects podcast: Kimi K3.1 Pro&#x27;s mixed reception and the open-versus-closed cyber debate</h3><p>In episode 20, Nathan Lambert and Florian Brand discuss Kimi K3.1 Pro, a roughly three-trillion-parameter model whose strong benchmark scores sit against uneven user impressions and heavy serving costs. They argue that recent cyber incidents, such as the PHP vulnerability and the LiteLLM compromise, say less about open-weight risk than about the value of closed-model safeguards and trusted-access programs. Brand also describes using Meta&#x27;s Muse personal agent for shopping and paperwork, finding it useful but slow.</p><details class="deeper"><summary>Sources &amp; depth</summary><ul class="src-list"><li class="src"><span class="sid">interconnects.ai</span><a class="src-title" href="https://www.interconnects.ai/p/podcast-kimi-k31-pro-the-new-cyber">Podcast: Kimi K3.1 Pro, the new cyber reality, and Muse musings</a><span class="ts">2026-10-25 17:19 IST</span></li></ul></details></article><div class="eyebrow">Also today</div><div class="beats"><div class="beat"><div class="beat-name">Research</div><ul class="beat-items"><li class="beat-item"><a href="https://twitter.com/boneGPT/status/2114035719853265264">Imagine an AI future where being banned means you are now economically useless</a><span class="sid">twitter.com</span></li></ul></div><div class="beat"><div class="beat-name">From the community</div><ul class="beat-items"><li class="beat-item"><a href="https://www.businessinsider.com/apollo-ai-zero-financial-payoff-corporate-america-economic-analysis-2026-10">Apollo says AI has delivered &#x27;zero financial payoff&#x27; outside the tech industry</a><span class="sid">businessinsider.com</span></li><li class="beat-item"><a href="https://minimaxir.com/2026/10/cheap-llms">OpenAI and Anthropic cut their LLM prices by up to 80% within a few months. Why?</a><span class="sid">minimaxir.com</span></li><li class="beat-item"><a href="https://www.theregister.com/systems/2026/10/22/ibm-ceo-says-open-weight-models-are-now-irresistibly-good-and-cheap-on-prem/5304640">IBM CEO says open weight models are now irresistibly good and cheap on-prem</a><span class="sid">theregister.com</span></li><li class="beat-item"><a href="https://www.theatlantic.com/ideas/2026/10/ai-math-human-future/689133">A mathematician reads the AI future</a><span class="sid">theatlantic.com</span></li><li class="beat-item"><a href="https://www.dailycal.org/news/campus/academics/ai-use-leads-uc-berkeley-math-professor-to-see-no-point-in-grading-homework/article_bdf1eae2-c08b-491f-b9f1-81a7cea177de.html">AI use leads UC Berkeley math professor to see &#x27;no point&#x27; in grading homework</a><span class="sid">dailycal.org</span></li><li class="beat-item"><a href="https://www.techspot.com/news/114171-nikon-photography-contest-winner-loses-title-after-scientists.html">Nikon photography contest winner loses title after scientists spot signs of AI</a><span class="sid">techspot.com</span></li></ul></div></div></section><nav class="daynav"><a href="2026-10-25.html">&larr; 2026-10-25</a><a class="backlink" href="../index.html">all days</a><a href="2026-10-27.html">2026-10-27 &rarr;</a></nav><footer class="foot">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research &middot; curated by <a href="https://ylnhari.github.io">Hari Yelesetty</a><div class="foot-links"><a href="https://ylnhari.github.io">Portfolio</a> &middot; <a href="https://github.com/ylnhari">GitHub</a> &middot; <a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a> &middot; <a href="https://ylnhari.github.io/learn/#blog">Blog</a></div></footer></main></div>
 
 </body>
 </html>

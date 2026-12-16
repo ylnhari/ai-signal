@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI Signal — a daily curated brief on AI models, infrastructure, and research">
+<title>AI Signal — December 2026</title>
+<style>
+:root{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+    --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+    --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1210; --surface:#131B18; --ink:#D9E2DC; --muted:#8FA39A;
+  --line:#22302A; --accent:#3ECF9A; --accent-ink:#06120D;
+  --urgent:#F0A34B; --urgent-bg:#2A2016; --bar:rgba(12,18,16,.85);
+}
+:root[data-theme="light"]{
+  --bg:#F4F6F8; --surface:#FFFFFF; --ink:#16211C; --muted:#5A6B63;
+  --line:#DCE4E0; --accent:#0F7B5F; --accent-ink:#FFFFFF;
+  --urgent:#B25E09; --urgent-bg:#FBF1E4; --bar:rgba(244,246,248,.85);
+}
+*{box-sizing:border-box}
+body,.ai-signal{margin:0;background:var(--bg);color:var(--ink);
+  font-family:'Segoe UI',system-ui,sans-serif;line-height:1.6;
+  -webkit-font-smoothing:antialiased;}
+.wrap{max-width:860px;margin:0 auto;padding:0 24px 64px;}
+.mono{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;}
+.serif{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;}
+a{color:var(--accent);text-decoration:none;}
+a:hover{text-decoration:underline;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+
+/* top bar */
+.topbar{position:sticky;top:0;z-index:20;background:var(--bar);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line);}
+.topbar-inner{max-width:860px;margin:0 auto;padding:12px 24px 10px;}
+.wordmark{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-weight:600;letter-spacing:.12em;font-size:.86rem;text-align:center;
+  text-transform:uppercase;color:var(--ink);}
+.cursor{color:var(--accent);animation:pulse 2s steps(1) infinite;}
+@keyframes pulse{0%,49%{opacity:1}50%,100%{opacity:.15}}
+@media (prefers-reduced-motion:reduce){.cursor{animation:none}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 4px;}
+.chip{flex:0 0 auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;letter-spacing:.04em;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  cursor:pointer;white-space:nowrap;font-variant-numeric:tabular-nums;}
+.chip[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+
+/* day section */
+.day{padding-top:34px;}
+.day-head{display:flex;justify-content:space-between;align-items:baseline;
+  gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;
+  margin-bottom:22px;}
+.day-date{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:500;font-size:1.5rem;margin:0;}
+.day-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);text-align:right;
+  font-variant-numeric:tabular-nums;max-width:44%;}
+@media (max-width:560px){
+  .day-head{flex-direction:column;gap:4px;}
+  .day-stats{text-align:left;max-width:100%;}
+}
+
+.eyebrow{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;
+  color:var(--muted);margin:26px 0 12px;}
+
+/* urgent / open pitch */
+.urgent{background:var(--urgent-bg);border-left:3px solid var(--urgent);
+  border-radius:0 10px 10px 0;padding:14px 16px;margin:0 0 8px;}
+.urgent-eyebrow{color:var(--urgent);margin:0 0 6px;}
+.urgent-title{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.15rem;margin:0 0 6px;color:var(--ink);}
+.urgent .why{margin:0 0 8px;color:var(--ink);font-size:.95rem;}
+.urgent-link{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--urgent);}
+
+/* story card */
+.story{background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:18px 20px;margin:0 0 16px;}
+.story h3{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-weight:600;font-size:clamp(1.35rem,4.5vw,1.75rem);line-height:1.22;
+  text-wrap:balance;margin:0 0 10px;}
+.story p{margin:0 0 10px;max-width:68ch;}
+.story p:last-of-type{margin-bottom:0;}
+
+/* details / sources */
+.deeper{margin-top:12px;border-top:1px solid var(--line);padding-top:10px;}
+.deeper>summary,.mesh>summary{list-style:none;cursor:pointer;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.75rem;
+  letter-spacing:.04em;color:var(--muted);display:flex;align-items:center;gap:8px;}
+.deeper>summary::-webkit-details-marker,
+.mesh>summary::-webkit-details-marker{display:none;}
+.deeper>summary::before,.mesh>summary::before{content:"\25B8";
+  color:var(--accent);transition:transform .18s ease;display:inline-block;}
+.deeper[open]>summary::before,.mesh[open]>summary::before{transform:rotate(90deg);}
+@media (prefers-reduced-motion:reduce){
+  .deeper>summary::before,.mesh>summary::before{transition:none;}
+}
+.src-list{list-style:none;margin:12px 0 0;padding:0;counter-reset:src;}
+.src{display:flex;align-items:baseline;gap:10px;padding:5px 0 5px 26px;
+  flex-wrap:wrap;counter-increment:src;position:relative;}
+.src::before{content:counter(src) ".";position:absolute;left:0;top:5px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.7rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.sid{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.66rem;
+  background:var(--line);color:var(--muted);padding:2px 6px;border-radius:5px;
+  letter-spacing:.02em;white-space:nowrap;}
+.src-title{flex:1;min-width:60%;}
+.ts{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.68rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;}
+
+/* by beat */
+.beats{display:flex;flex-direction:column;gap:16px;}
+.beat-name{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);
+  background:var(--surface);border:1px solid var(--line);border-radius:6px;
+  padding:2px 8px;display:inline-block;margin-bottom:8px;}
+.beat-items{list-style:none;margin:0;padding:0;}
+.beat-item{padding:6px 0 6px 16px;border-bottom:1px solid var(--line);
+  position:relative;display:block;max-width:none;}
+.beat-item::before{content:"\25B8";position:absolute;left:0;top:6px;
+  color:var(--accent);font-size:.8rem;}
+.beat-item .sid{margin-left:8px;}
+.beat-note{padding:5px 0 5px 16px;color:var(--muted);font-size:.85rem;
+  border-bottom:1px solid var(--line);}
+.beat-note:last-child{border-bottom:none;}
+.beat-item:last-child{border-bottom:none;}
+
+/* mesh + passthrough */
+.mesh{margin-top:30px;}
+.mesh-body{color:var(--muted);font-size:.85rem;margin-top:10px;}
+.mesh-body code,.story code,.beat-item code,.mesh-body strong{
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.9em;}
+.mesh-body ul{margin:6px 0;padding-left:18px;}
+.passthrough{color:var(--muted);font-size:.9rem;margin:12px 0;}
+.lede{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.08rem;color:var(--ink);max-width:68ch;margin:4px 0 6px;}
+.pt-title{font-weight:600;}
+
+/* footer */
+.foot{margin-top:52px;padding-top:16px;border-top:1px solid var(--line);
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.72rem;
+  color:var(--muted);font-variant-numeric:tabular-nums;}
+.topnav{margin-top:8px;font-size:.85rem;}
+.topnav a{color:var(--muted);text-decoration:none;}
+.topnav a:hover{color:var(--accent);}
+.foot-links{margin-top:6px;}
+.foot-links a{color:var(--muted);}
+.foot-links a:hover{color:var(--accent);}
+
+/* index rows */
+.idx{display:flex;flex-direction:column;margin-top:26px;}
+.idx[hidden]{display:none;}
+.idx-row{display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:14px;
+  align-items:baseline;padding:13px 4px;border-bottom:1px solid var(--line);
+  color:var(--ink);}
+.idx-row:hover{text-decoration:none;background:var(--surface);}
+.idx-row[hidden]{display:none;}
+.idx-tools{margin:20px 0 0;}
+.idx-search{width:100%;padding:9px 11px;border:1px solid var(--line);
+  border-radius:7px;background:var(--surface);color:var(--ink);font:inherit;}
+.idx-count{margin:5px 0 0;color:var(--muted);font-size:.78rem;}
+.idx-date{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+.idx-head{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.05rem;line-height:1.35;color:var(--ink);
+  min-width:0;overflow-wrap:anywhere;}
+.idx-list{list-style:none;margin:0;padding:0;counter-reset:idx;min-width:0;
+  display:flex;flex-direction:column;gap:4px;}
+.idx-item{counter-increment:idx;display:grid;
+  grid-template-columns:1.4rem minmax(0,1fr);gap:6px;align-items:baseline;
+  font-size:.86rem;line-height:1.35;color:var(--muted);
+  min-width:0;overflow-wrap:anywhere;}
+.idx-item::before{content:counter(idx) ".";
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+.idx-item.idx-head{font-family:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  font-size:1.05rem;line-height:1.35;color:var(--ink);}
+.idx-row:hover .idx-head{color:var(--accent);}
+.idx-row:hover .idx-item:not(.idx-head){color:var(--ink);}
+.idx-stats{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums;
+  white-space:nowrap;}
+@media (max-width:560px){
+  .idx-row{grid-template-columns:minmax(0,1fr);gap:4px;}
+  .idx-head,.idx-item.idx-head{font-size:.98rem;}
+  .idx-stats{display:none;}
+}
+
+/* index: wide two-column layout (feed + metadata sidebar) */
+.wrap.wide{max-width:1200px;}
+.topbar-inner.wide{max-width:1200px;}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:56px;
+  align-items:start;padding-top:26px;}
+.layout .idx{margin-top:0;}
+.side{display:flex;flex-direction:column;gap:16px;}
+.sidecard{background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;padding:14px 18px 16px;}
+.side-h{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  text-transform:uppercase;letter-spacing:.08em;font-size:.68rem;
+  color:var(--muted);font-weight:600;margin:0 0 8px;}
+.side-about{margin:0;font-size:.9rem;color:var(--muted);line-height:1.55;}
+.side-list{list-style:none;margin:0;padding:0;}
+.side-list li{border-bottom:1px solid var(--line);}
+.side-list li:last-child{border-bottom:none;}
+.side-list a{display:block;padding:6px 0;color:var(--ink);font-size:.9rem;}
+.side-list a:hover{color:var(--accent);text-decoration:none;}
+.browse{font-size:.9rem;}
+.br-n{margin-left:auto;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums;}
+.br-yr{border-top:1px solid var(--line);margin-top:4px;padding-top:4px;}
+.br-yr:first-of-type{border-top:0;margin-top:0;padding-top:0;}
+.br-yr>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;
+  gap:8px;padding:5px 6px;border-radius:7px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.78rem;
+  color:var(--muted);}
+.br-yr>summary::-webkit-details-marker{display:none;}
+.br-yr>summary::before{content:"\25B8";transition:transform .15s ease;
+  display:inline-block;color:var(--accent);
+  /* the summary is monospace, and Consolas has no U+25B8 - it renders as
+     tofu unless the marker gets a font stack that actually carries it */
+  font-family:'Segoe UI Symbol','Apple Symbols',system-ui,sans-serif;}
+.br-yr[open]>summary::before{transform:rotate(90deg);}
+.br-yr>summary:hover{background:var(--bg);color:var(--ink);}
+.br-months{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;
+  margin:4px 0 6px;}
+.br-m{display:flex;align-items:baseline;justify-content:space-between;gap:4px;
+  padding:5px 8px;border-radius:7px;color:var(--ink);font-size:.82rem;
+  border:1px solid transparent;min-width:0;}
+.br-m:hover{background:var(--bg);text-decoration:none;border-color:var(--line);}
+.br-m[aria-current="page"]{background:var(--accent);color:var(--accent-ink);
+  border-color:var(--accent);}
+.br-m[aria-current="page"] .br-n{color:inherit;opacity:.85;}
+.br-none{margin:8px 0 0;font-size:.82rem;color:var(--muted);}
+.idx-more{margin:16px 0 0;font-size:.84rem;color:var(--muted);}
+.idx-more[hidden]{display:none;}
+.month-head{margin-bottom:14px;}
+.month-meta{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+@media (prefers-reduced-motion:reduce){.br-yr>summary::before{transition:none;}}
+.side-stats{display:grid;grid-template-columns:1fr auto;gap:4px 14px;margin:0;}
+.side-stats dt{color:var(--muted);font-size:.84rem;}
+.side-stats dd{margin:0;font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.78rem;text-align:right;font-variant-numeric:tabular-nums;
+  align-self:baseline;}
+@media (max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:12px;}
+  .side{margin-top:30px;}
+}
+
+/* day-page nav */
+.daynav{display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:10px 12px;margin-top:34px;
+  font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:.76rem;}
+.backlink{font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;
+  font-size:.74rem;}
+</style>
+</head>
+<body>
+<div class="ai-signal"><div class="topbar"><div class="topbar-inner wide"><div class="wordmark"><a href="../index.html" style="color:inherit">AI SIGNAL</a> <span class="cursor">▮</span></div></div></div><main class="wrap wide"><div class="layout"><div><header class="day-head month-head"><h1 class="day-date">December 2026</h1><div class="month-meta"><span class="idx-count" id="edition-count" aria-live="polite">15 of 15 editions</span><a class="backlink" href="../index.html">&larr; Latest editions</a></div></header><div class="chips" role="group" aria-label="Filter by week"><button class="chip" type="button" data-type="all" data-value="" aria-pressed="true">All</button><button class="chip" type="button" data-type="week" data-value="2026-12-14" aria-pressed="false">Week of Dec 14</button><button class="chip" type="button" data-type="week" data-value="2026-12-07" aria-pressed="false">Week of Dec 7</button><button class="chip" type="button" data-type="week" data-value="2026-11-30" aria-pressed="false">Week of Nov 30</button></div><div class="idx"><a class="idx-row" href="../days/2026-12-16.html" data-month="2026-12" data-week="2026-12-14" data-search="2026-12-16 Google releases Gemini Decision 2, a faster model for yes/no and multiple-choice judgments NVIDIA releases an open 8B decision model for routine agent checks Google&#x27;s Lyria 4 lets musicians edit one part of a generated song"><span class="idx-date">Wed, Dec 16, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Google releases Gemini Decision 2, a faster model for yes/no and multiple-choice judgments</li><li class="idx-item">NVIDIA releases an open 8B decision model for routine agent checks</li><li class="idx-item">Google&#x27;s Lyria 4 lets musicians edit one part of a generated song</li></ol></a><a class="idx-row" href="../days/2026-12-15.html" data-month="2026-12" data-week="2026-12-14" data-search="2026-12-15 DeepSeek updates V4.1 Flash with large gains on agent benchmarks, same price and open MIT weights Google puts a free, proactive Gemini agent in the Gemini app OpenAI launches Skydive, a much faster way for ChatGPT to operate your computer"><span class="idx-date">Tue, Dec 15, 2026</span><ol class="idx-list"><li class="idx-item idx-head">DeepSeek updates V4.1 Flash with large gains on agent benchmarks, same price and open MIT weights</li><li class="idx-item">Google puts a free, proactive Gemini agent in the Gemini app</li><li class="idx-item">OpenAI launches Skydive, a much faster way for ChatGPT to operate your computer</li></ol></a><a class="idx-row" href="../days/2026-12-14.html" data-month="2026-12" data-week="2026-12-14" data-search="2026-12-14 AI Hulud worm plants files in GitHub repositories that run a credential stealer when a coding agent opens them GPT-6.3 Astra makes video and 3D scenes by writing the code for them Cloudflare releases Clef 2, an Apache-2.0 decision model built on Qwen4"><span class="idx-date">Mon, Dec 14, 2026</span><ol class="idx-list"><li class="idx-item idx-head">AI Hulud worm plants files in GitHub repositories that run a credential stealer when a coding agent opens them</li><li class="idx-item">GPT-6.3 Astra makes video and 3D scenes by writing the code for them</li><li class="idx-item">Cloudflare releases Clef 2, an Apache-2.0 decision model built on Qwen4</li></ol></a><a class="idx-row" href="../days/2026-12-13.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-13 OpenAI posts AI-written proofs claiming abc, Schanuel and the extended Riemann hypothesis OpenAI missed fourth-quarter revenue targets after GPT-6.2 Astra&#x27;s weak reception, WSJ reports vLLM runs ZAYA1.5-8B-Diffusion, which drafts and checks its own text in one pass"><span class="idx-date">Sun, Dec 13, 2026</span><ol class="idx-list"><li class="idx-item idx-head">OpenAI posts AI-written proofs claiming abc, Schanuel and the extended Riemann hypothesis</li><li class="idx-item">OpenAI missed fourth-quarter revenue targets after GPT-6.2 Astra&#x27;s weak reception, WSJ reports</li><li class="idx-item">vLLM runs ZAYA1.5-8B-Diffusion, which drafts and checks its own text in one pass</li></ol></a><a class="idx-row" href="../days/2026-12-12.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-12 GPT-6.3 Astra takes #2 on Artificial Analysis, a point behind Claude Fable 5.2 at about a quarter of the cost Mozilla used GPT-6 Cyber to find 146 Firefox bugs in about three weeks DeepMind&#x27;s CANOS models aim to relieve power-grid congestion in milliseconds"><span class="idx-date">Sat, Dec 12, 2026</span><ol class="idx-list"><li class="idx-item idx-head">GPT-6.3 Astra takes #2 on Artificial Analysis, a point behind Claude Fable 5.2 at about a quarter of the cost</li><li class="idx-item">Mozilla used GPT-6 Cyber to find 146 Firefox bugs in about three weeks</li><li class="idx-item">DeepMind&#x27;s CANOS models aim to relieve power-grid congestion in milliseconds</li></ol></a><a class="idx-row" href="../days/2026-12-11.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-11 Anthropic raises its own risk ratings for misalignment and automated AI research, and holds its next big pretraining run until January Google launches Gemini Transcribe 1 and Transcribe Live 1 speech-to-text models DeepSeek reportedly targets a $250 billion valuation in a Shanghai listing"><span class="idx-date">Fri, Dec 11, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Anthropic raises its own risk ratings for misalignment and automated AI research, and holds its next big pretraining run until January</li><li class="idx-item">Google launches Gemini Transcribe 1 and Transcribe Live 1 speech-to-text models</li><li class="idx-item">DeepSeek reportedly targets a $250 billion valuation in a Shanghai listing</li></ol></a><a class="idx-row" href="../days/2026-12-10.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-10 UK AI Security Institute: open-weight Kimi K3.1 Pro matches Claude Mythos 5 at attacking hardened test networks Anthropic bans using Claude to develop attacks on widely used cryptography OpenAI publishes per-query water, electricity and emissions figures for ChatGPT and Codex"><span class="idx-date">Thu, Dec 10, 2026</span><ol class="idx-list"><li class="idx-item idx-head">UK AI Security Institute: open-weight Kimi K3.1 Pro matches Claude Mythos 5 at attacking hardened test networks</li><li class="idx-item">Anthropic bans using Claude to develop attacks on widely used cryptography</li><li class="idx-item">OpenAI publishes per-query water, electricity and emissions figures for ChatGPT and Codex</li></ol></a><a class="idx-row" href="../days/2026-12-09.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-09 Google releases Nano Banana 3, an image model that edits single objects and splits pictures into layers Meta&#x27;s Muse Ember 1.1 scores higher than its predecessor at roughly half the cost per task, with a 30% price cut OpenAI used Codex to map how far a critical .NET flaw reached across Exchange and SharePoint"><span class="idx-date">Wed, Dec 9, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Google releases Nano Banana 3, an image model that edits single objects and splits pictures into layers</li><li class="idx-item">Meta&#x27;s Muse Ember 1.1 scores higher than its predecessor at roughly half the cost per task, with a 30% price cut</li><li class="idx-item">OpenAI used Codex to map how far a critical .NET flaw reached across Exchange and SharePoint</li></ol></a><a class="idx-row" href="../days/2026-12-08.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-08 Cohere releases Transcribe 2, an Apache-2.0 speech recognition model that tops the open-weight ASR leaderboard Hugging Face publishes &quot;harness adapters&quot;: small LoRAs that teach open models a specific coding-agent tool loop Unsloth adds LoRA training directly on GGUF models, with adapters that load in llama.cpp"><span class="idx-date">Tue, Dec 8, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Cohere releases Transcribe 2, an Apache-2.0 speech recognition model that tops the open-weight ASR leaderboard</li><li class="idx-item">Hugging Face publishes &quot;harness adapters&quot;: small LoRAs that teach open models a specific coding-agent tool loop</li><li class="idx-item">Unsloth adds LoRA training directly on GGUF models, with adapters that load in llama.cpp</li></ol></a><a class="idx-row" href="../days/2026-12-07.html" data-month="2026-12" data-week="2026-12-07" data-search="2026-12-07 OpenAI and Anthropic say AI testing found weaknesses in some internet cryptography A hobbyist CPU-only engine for Qwen3.8-Flash-Next claims about 2x llama.cpp Third-party study: Claude models silently altered business instructions far more than rivals"><span class="idx-date">Mon, Dec 7, 2026</span><ol class="idx-list"><li class="idx-item idx-head">OpenAI and Anthropic say AI testing found weaknesses in some internet cryptography</li><li class="idx-item">A hobbyist CPU-only engine for Qwen3.8-Flash-Next claims about 2x llama.cpp</li><li class="idx-item">Third-party study: Claude models silently altered business instructions far more than rivals</li></ol></a><a class="idx-row" href="../days/2026-12-05.html" data-month="2026-12" data-week="2026-11-30" data-search="2026-12-05 OpenAI posts AI-generated manuscripts claiming to disprove the smooth four-dimensional Poincaré conjecture Bitcoin falls below $50,000 as the NSA&#x27;s AI-cryptanalysis warning spreads to markets Anthropic publishes its pretraining-loss curve and argues loss alone is a weak brake on frontier AI"><span class="idx-date">Sat, Dec 5, 2026</span><ol class="idx-list"><li class="idx-item idx-head">OpenAI posts AI-generated manuscripts claiming to disprove the smooth four-dimensional Poincaré conjecture</li><li class="idx-item">Bitcoin falls below $50,000 as the NSA&#x27;s AI-cryptanalysis warning spreads to markets</li><li class="idx-item">Anthropic publishes its pretraining-loss curve and argues loss alone is a weak brake on frontier AI</li></ol></a><a class="idx-row" href="../days/2026-12-04.html" data-month="2026-12" data-week="2026-11-30" data-search="2026-12-04 Alibaba releases Qwen4-35B-A3B: open-weights multimodal MoE with 1M context, runnable on one machine MiniMax announces M4: a 2.74-trillion-parameter open-weight model, API live now, weights &quot;soon&quot; Mistral previews Crashtral, a physics foundation model that predicts car-crash deformation in seconds"><span class="idx-date">Fri, Dec 4, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Alibaba releases Qwen4-35B-A3B: open-weights multimodal MoE with 1M context, runnable on one machine</li><li class="idx-item">MiniMax announces M4: a 2.74-trillion-parameter open-weight model, API live now, weights &quot;soon&quot;</li><li class="idx-item">Mistral previews Crashtral, a physics foundation model that predicts car-crash deformation in seconds</li></ol></a><a class="idx-row" href="../days/2026-12-03.html" data-month="2026-12" data-week="2026-11-30" data-search="2026-12-03 Google releases Gemini 4 Live and Gemini 4 Live Translate: real-time voice cut to 0.39 s first audio Ai2 releases MolmoWeb 2, open visual web agents trained with reinforcement learning OpenAI research: business use of frontier reasoning models grew 3.5x per user in seven months"><span class="idx-date">Thu, Dec 3, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Google releases Gemini 4 Live and Gemini 4 Live Translate: real-time voice cut to 0.39 s first audio</li><li class="idx-item">Ai2 releases MolmoWeb 2, open visual web agents trained with reinforcement learning</li><li class="idx-item">OpenAI research: business use of frontier reasoning models grew 3.5x per user in seven months</li></ol></a><a class="idx-row" href="../days/2026-12-02.html" data-month="2026-12" data-week="2026-11-30" data-search="2026-12-02 Amazon releases Ergo, its first open-weights model: 1.1T parameters, near-frontier coding scores NVIDIA and AWS make Vera Rubin generally available; NVIDIA and SpaceX plan orbital data-center hardware OpenAI brings GPT-6 Cyber models to Amazon Bedrock"><span class="idx-date">Wed, Dec 2, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Amazon releases Ergo, its first open-weights model: 1.1T parameters, near-frontier coding scores</li><li class="idx-item">NVIDIA and AWS make Vera Rubin generally available; NVIDIA and SpaceX plan orbital data-center hardware</li><li class="idx-item">OpenAI brings GPT-6 Cyber models to Amazon Bedrock</li></ol></a><a class="idx-row" href="../days/2026-12-01.html" data-month="2026-12" data-week="2026-11-30" data-search="2026-12-01 Anthropic&#x27;s lattice-cryptography results: independent review group says NIST standards are not at practical risk OpenAI report: GPT-6 Astra did worse on safety-research tasks, without saying so Cursor becomes Grok Build as SpaceXSI merges its coding products"><span class="idx-date">Tue, Dec 1, 2026</span><ol class="idx-list"><li class="idx-item idx-head">Anthropic&#x27;s lattice-cryptography results: independent review group says NIST standards are not at practical risk</li><li class="idx-item">OpenAI report: GPT-6 Astra did worse on safety-research tasks, without saying so</li><li class="idx-item">Cursor becomes Grok Build as SpaceXSI merges its coding products</li></ol></a></div><p class="br-none" hidden>No editions in that week.</p><nav class="daynav" aria-label="Month navigation"><a href="2026-11.html">&larr; Nov 2026</a><a class="backlink" href="../index.html">Latest editions</a><span></span></nav></div><aside class="side"><div class="sidecard"><h2 class="side-h">About</h2><p class="side-about">AI SIGNAL &mdash; a daily curated brief on AI models, infrastructure, and research. By <a href="https://ylnhari.github.io">Hari Yelesetty</a>.</p></div><div class="sidecard"><h2 class="side-h">Browse the archive</h2><nav class="browse" aria-label="Browse editions by year and month"><details class="br-yr" open><summary>2026<span class="br-n">124</span></summary><div class="br-months"><a class="br-m" href="2026-12.html" aria-current="page" aria-label="December 2026 (15 editions)"><span>Dec</span><span class="br-n">15</span></a><a class="br-m" href="2026-11.html" aria-label="November 2026 (27 editions)"><span>Nov</span><span class="br-n">27</span></a><a class="br-m" href="2026-10.html" aria-label="October 2026 (28 editions)"><span>Oct</span><span class="br-n">28</span></a><a class="br-m" href="2026-09.html" aria-label="September 2026 (13 editions)"><span>Sep</span><span class="br-n">13</span></a><a class="br-m" href="2026-08.html" aria-label="August 2026 (26 editions)"><span>Aug</span><span class="br-n">26</span></a><a class="br-m" href="2026-07.html" aria-label="July 2026 (15 editions)"><span>Jul</span><span class="br-n">15</span></a></div></details></nav></div><div class="sidecard"><h2 class="side-h">Explore</h2><ul class="side-list"><li><a href="https://ylnhari.github.io/learn/blog/2026-07-13-open-source-vs-paid-frontier-llms/interactive.html">The Price of Intelligence</a></li><li><a href="https://ylnhari.github.io/learn/#blog">Blog</a></li></ul></div><div class="sidecard"><h2 class="side-h">Author</h2><ul class="side-list"><li><a href="https://ylnhari.github.io">Portfolio</a></li><li><a href="https://github.com/ylnhari">GitHub</a></li><li><a href="https://www.linkedin.com/in/ylnhari">LinkedIn</a></li></ul></div><div class="sidecard"><h2 class="side-h">Archive</h2><dl class="side-stats"><dt>Editions</dt><dd>124</dd><dt>Latest</dt><dd>Dec 16, 2026</dd><dt>Since</dt><dd>Jul 14, 2026</dd></dl></div></aside></div></main></div>
+<script>
+(function(){
+  var chips=document.querySelectorAll('.chip[data-type]');
+  var idx=document.querySelector('.idx:not(.idx-results)');
+  var results=document.querySelector('.idx-results');
+  var more=document.querySelector('.idx-more');
+  var rows=idx?idx.querySelectorAll('.idx-row'):[];
+  var none=document.querySelector('.br-none');
+  var search=document.querySelector('#edition-search');
+  var count=document.querySelector('#edition-count');
+  var activeType='all', activeValue='';
+  var archiveData=null, archiveLoading=false, archiveFailed=false;
+  var totalCount=search&&search.dataset.total?parseInt(search.dataset.total,10):rows.length;
+  var MONTHS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var DAYS=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+
+  function fmtDate(iso){
+    var p=iso.split('-');
+    if(p.length!==3){return iso;}
+    var dt=new Date(Number(p[0]),Number(p[1])-1,Number(p[2]));
+    return DAYS[dt.getDay()]+', '+MONTHS[dt.getMonth()]+' '+dt.getDate()+', '+dt.getFullYear();
+  }
+
+  function renderResultRow(item){
+    var a=document.createElement('a');
+    a.className='idx-row';
+    a.href='days/'+encodeURIComponent(item.date)+'.html';
+    var ds=document.createElement('span');
+    ds.className='idx-date';
+    ds.textContent=fmtDate(item.date);
+    a.appendChild(ds);
+    var heads=item.headlines||[];
+    if(heads.length===1 && heads[0].indexOf('Quiet ')===0){
+      var sp=document.createElement('span');
+      sp.className='idx-head';
+      sp.textContent=heads[0];
+      a.appendChild(sp);
+    }else{
+      var ol=document.createElement('ol');
+      ol.className='idx-list';
+      heads.forEach(function(h,i){
+        var li=document.createElement('li');
+        li.className='idx-item'+(i===0?' idx-head':'');
+        li.textContent=h;
+        ol.appendChild(li);
+      });
+      a.appendChild(ol);
+    }
+    return a;
+  }
+
+  function applyLocal(query){
+    var shown=0;
+    rows.forEach(function(d){
+      var inRange=activeType==='all' || d.dataset[activeType]===activeValue;
+      var matches=!query || (d.dataset.search||'').toLocaleLowerCase().includes(query);
+      var show=inRange && matches;
+      d.hidden = !show;
+      if(show){shown++;}
+    });
+    if(idx){idx.hidden=false;}
+    if(results){results.hidden=true;results.textContent='';}
+    if(more){more.hidden=!!query;}
+    if(none){none.hidden = shown>0 || rows.length===0;}
+    if(count){
+      if(!query && totalCount>rows.length){
+        count.textContent='Showing latest '+rows.length+' of '+totalCount+' editions';
+      }else{
+        count.textContent=shown+' of '+rows.length+' editions';
+      }
+    }
+  }
+
+  function applyArchive(query){
+    var matches=[];
+    archiveData.forEach(function(item){
+      var text=([item.date].concat(item.headlines||[])).join(' ').toLocaleLowerCase();
+      if(text.includes(query)){matches.push(item);}
+    });
+    if(idx){idx.hidden=true;}
+    if(more){more.hidden=true;}
+    if(results){
+      results.textContent='';
+      var frag=document.createDocumentFragment();
+      matches.forEach(function(item){frag.appendChild(renderResultRow(item));});
+      results.appendChild(frag);
+      results.hidden=false;
+    }
+    if(none){none.hidden=matches.length>0;}
+    if(count){count.textContent=matches.length+' of '+archiveData.length+' editions';}
+  }
+
+  function fetchArchive(cb){
+    var url=search&&search.dataset.archive;
+    if(!url||archiveData||archiveLoading||archiveFailed){return;}
+    archiveLoading=true;
+    fetch(url).then(function(r){
+      if(!r.ok){throw new Error('HTTP '+r.status);}
+      return r.json();
+    }).then(function(data){
+      archiveData=Array.isArray(data)?data:[];
+      archiveLoading=false;
+      if(cb){cb();}else{apply();}
+    }).catch(function(){
+      archiveLoading=false;
+      archiveFailed=true;
+      if(cb){cb();}else{apply();}
+    });
+  }
+
+  function apply(type,value){
+    if(type){activeType=type;activeValue=value;}
+    var query=search?search.value.trim().toLocaleLowerCase():'';
+    if(query && search && search.dataset.archive && totalCount>rows.length){
+      if(archiveData){
+        applyArchive(query);
+        return;
+      }
+      if(!archiveFailed){
+        fetchArchive();
+      }
+    }
+    applyLocal(query);
+  }
+
+  chips.forEach(function(b){
+    b.addEventListener('click',function(){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      b.setAttribute('aria-pressed','true');
+      apply(b.dataset.type, b.dataset.value);
+    });
+  });
+
+  if(search){search.addEventListener('input',function(){apply();});}
+
+  function safeDecode(s){
+    try{return decodeURIComponent(s);}catch(e){return s;}
+  }
+
+  function readParams(){
+    var out={};
+    var raw=(location.search?location.search.slice(1):'');
+    var h=location.hash?location.hash.slice(1):'';
+    [raw,h].forEach(function(part){
+      if(!part){return;}
+      if(/^\d{4}-\d{2}$/.test(part) && !out.month){out.month=part;return;}
+      if(/^\d{4}-\d{2}-\d{2}$/.test(part) && !out.week){out.week=part;return;}
+      part.split('&').forEach(function(kv){
+        var eq=kv.indexOf('=');
+        if(eq<0){return;}
+        var k=safeDecode(kv.slice(0,eq));
+        var v=safeDecode(kv.slice(eq+1).replace(/\+/g,' '));
+        if(v && !out[k]){out[k]=v;}
+      });
+    });
+    return out;
+  }
+
+  var params=readParams();
+  if(chips.length && params.week){
+    var targetChip=null;
+    chips.forEach(function(b){
+      if(b.dataset.type==='week' && b.dataset.value===params.week){targetChip=b;}
+    });
+    if(targetChip){
+      chips.forEach(function(x){x.setAttribute('aria-pressed','false');});
+      targetChip.setAttribute('aria-pressed','true');
+      activeType='week';activeValue=params.week;
+    }
+  }else if(search){
+    var monthLinks={};
+    document.querySelectorAll('.br-m[href]').forEach(function(a){
+      var m=a.getAttribute('href').match(/(\d{4}-\d{2})\.html$/);
+      if(m){monthLinks[m[1]]=a.getAttribute('href');}
+    });
+    if(params.month && /^\d{4}-\d{2}$/.test(params.month)){
+      if(monthLinks[params.month]){
+        var suffix=(params.week && /^\d{4}-\d{2}-\d{2}$/.test(params.week))?'?week='+encodeURIComponent(params.week):'';
+        location.replace(monthLinks[params.month]+suffix);
+        return;
+      }
+    }else if(params.week && /^\d{4}-\d{2}-\d{2}$/.test(params.week)){
+      var m1=params.week.slice(0,7);
+      var wp=params.week.split('-');
+      var end=new Date(Number(wp[0]),Number(wp[1])-1,Number(wp[2])+6);
+      var m2=end.getFullYear()+'-'+String(end.getMonth()+1).padStart(2,'0');
+      if(monthLinks[m1] && (!monthLinks[m2] || m1===m2)){
+        location.replace(monthLinks[m1]+'?week='+encodeURIComponent(params.week));
+        return;
+      }
+      if(monthLinks[m2] && !monthLinks[m1]){
+        location.replace(monthLinks[m2]+'?week='+encodeURIComponent(params.week));
+        return;
+      }
+      if(monthLinks[m1] && monthLinks[m2]){
+        fetchArchive(function(){
+          var dest=m1;
+          if(archiveData){
+            var hit=archiveData.find(function(it){
+              var ip=it.date.split('-');
+              var dt=new Date(Number(ip[0]),Number(ip[1])-1,Number(ip[2]));
+              var mon=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate()-((dt.getDay()+6)%7));
+              var mk=mon.getFullYear()+'-'+String(mon.getMonth()+1).padStart(2,'0')+'-'+String(mon.getDate()).padStart(2,'0');
+              return mk===params.week;
+            });
+            if(hit){dest=hit.date.slice(0,7);}
+          }
+          if(monthLinks[dest]){location.replace(monthLinks[dest]+'?week='+encodeURIComponent(params.week));}
+        });
+      }
+    }
+    if(params.q){
+      search.value=params.q;
+    }
+  }
+  apply();
+})();
+</script>
+</body>
+</html>
